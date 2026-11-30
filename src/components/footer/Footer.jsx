@@ -1,5 +1,5 @@
-
 // Footer jsx
+import { memo } from 'react';
 import './Footer.modules.css';
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { IoIosMail } from "react-icons/io";
@@ -143,6 +143,6 @@ function Footer() {
 
     </div>
   );
-};
+}
 
-export default Footer;
+export default memo(Footer);

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 // import './Appointment.css';
 import "./Appointment.modules.css";
 
@@ -27,17 +27,17 @@ function Appointment() {
         <h3 className='application-form-heading'>Book An Appointment</h3>
         <form>
           <div className="row-form">
-            <select className='dd'>
+            <select className='dd' aria-label="Choose Department">
               <option value="">Choose Department</option>
-              <option value="">Orthopedics</option>
-              <option value="">Cardiology</option>
-              <option value="">Neurology</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Neurology">Neurology</option>
             </select>
-            <select className='dd'>
+            <select className='dd' aria-label="Select Doctor">
               <option value="">Select Doctor</option>
-              <option value="">Dr. Priya Saxena</option>
-              <option value="">Dr. Amit Sharma</option>
-              <option value="">Dr. Suresh Gupta</option>
+              <option value="Dr. Priya Saxena">Dr. Priya Saxena</option>
+              <option value="Dr. Amit Sharma">Dr. Amit Sharma</option>
+              <option value="Dr. Suresh Gupta">Dr. Suresh Gupta</option>
             </select>
           </div>
 
@@ -47,8 +47,8 @@ function Appointment() {
           </div>
 
           <div className='row-form'>
-            <input type="date" placeholder="Date"></input>
-            <input type="time" placeholder="Time" />
+            <input type="date" placeholder="Date" aria-label="Appointment Date"></input>
+            <input type="time" placeholder="Time" aria-label="Appointment Time" />
           </div>
 
           <button type="submit">Make An Appointment</button>
@@ -58,4 +58,4 @@ function Appointment() {
   )
 }
 
-export default Appointment;
+export default memo(Appointment);

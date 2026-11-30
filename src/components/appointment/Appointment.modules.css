@@ -137,6 +137,10 @@
     flex-direction: column;
 }
 
+.application-form form {
+    width: 100%;
+}
+
 .application-form:hover {
     transform: translateY(-10px);
     box-shadow: 0 40px 80px rgba(19, 197, 221, 0.2);
@@ -186,13 +190,16 @@
     background: linear-gradient(135deg, #13c5dd, #0fb3c9);
     color: #fff;
     border: none;
-    padding: 18px;
+    padding: 18px 28px;
     font-size: 18px;
     font-weight: 600;
     border-radius: 12px;
     cursor: pointer;
-    margin-top: 20px;
-    margin-left: 110px;
+    /* Centered via auto margins instead of hardcoded margin-left: 110px which pushed the button off-center on mobile/tablet: */
+    /* margin-top: 20px; */
+    /* margin-left: 110px; */
+    display: block;
+    margin: 20px auto 0;
     transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     box-shadow: 0 10px 30px rgba(19, 197, 221, 0.4);
     /* border: 1px solid red; */
@@ -230,14 +237,28 @@
 
 }
 
+@media (max-width: 1199px) {
+  .main {
+    margin: 60px auto 60px;
+  }
+}
+
 @media (max-width: 1024px) {
   .main {
     flex-direction: column;
     gap: 40px;
+    margin: 50px auto 50px;
   }
 
   .component {
+    width: 100%;
+    min-height: auto;
     padding: 60px 40px;
+  }
+
+  .application-form {
+    width: 100%;
+    max-width: 600px;
   }
 
   .appoint-sub-head {
@@ -248,8 +269,13 @@
 /* ================= MOBILE ================= */
 
 @media (max-width: 768px) {
+  .main {
+    margin: 40px auto 40px;
+    padding: 0 15px;
+  }
+
   .component {
-    padding: 40px 30px;
+    padding: 40px 25px;
   }
 
   .appoint-sub-head {
@@ -266,7 +292,7 @@
 
   .application-form {
     width: 100%;
-    padding: 35px 25px;
+    padding: 35px 22px;
   }
 
   .application-form-heading {
@@ -287,6 +313,11 @@
 
   .doctor,
   .read {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .application-form button {
     width: 100%;
   }
 }

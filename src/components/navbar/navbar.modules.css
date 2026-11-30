@@ -5,7 +5,9 @@
 
 
 .navbarBox {
-  width: 100vw;
+  /* Replaced 100vw with 100% to prevent scrollbar-width horizontal overflow on Windows/mobile: */
+  /* width: 100vw; */
+  width: 100%;
   position: relative;
 }
 
@@ -25,7 +27,9 @@
   width: 100%;
   border-bottom: 1px solid rgba(6, 202, 228, 0.2);
   box-shadow: 0 8px 32px rgba(6, 202, 228, 0.1);
-  z-index: 99;
+  /* Raised z-index so sticky navbar always stays above embedded maps and sections */
+  /* z-index: 99; */
+  z-index: 1000;
   backdrop-filter: blur(20px);
   padding: 0 20px;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
@@ -57,7 +61,14 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  height: 100%;
   /* border: 1px solid red; */
+}
+
+.logoBox picture {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .mainNav img {
@@ -219,7 +230,9 @@
   align-items: center;
   gap: 15px;
   /* border: 1px solid red; */
-  padding: 50px;
+  /* Changed vertical padding from 50px to 0 so socialIcons stays inside 50px contactBar while keeping 50px horizontal padding: */
+  /* padding: 50px; */
+  padding: 0 50px;
 }
 
 .socialIcons i {
@@ -228,6 +241,9 @@
   font-size: 18px;
   padding: 8px;
   border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
 }
 
@@ -238,51 +254,90 @@
   /* box-shadow: 0 10px 30px rgba(6, 202, 228, 0.4); */
 }
 
+/* SMALL LAPTOP / TABLET LANDSCAPE (900px - 1040px): prevent nav link crowding */
+@media (min-width: 900px) and (max-width: 1040px) {
+  .logoText {
+    font-size: 32px;
+    padding: 8px 12px;
+    margin: 0 10px;
+  }
+
+  .mainNav img {
+    width: 125px;
+  }
+
+  .navLink h4 {
+    padding: 16px 18px !important;
+    font-size: 18px !important;
+  }
+}
+
 /* MOBILE */
 @media (max-width: 899px) {
+  /* Reserve 90px flow height for fixed .mainNav when .contactBar is hidden so page tops and sub-routes are never covered */
+  .navbarBox {
+    height: 90px;
+  }
+
+  /* Avoid transform on fixed parent navbar so fixed drawer isn't clipped to 90px height on hover */
+  .mainNav:hover {
+    transform: none;
+  }
+
   .menuIcon {
     display: flex;
-    position: sticky;
-    /* border: 1px solid red; */
-    /* top: 100px !important; */
-    left: 760px !important;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    position: relative;
+    /* Replaced fixed left: 760px sticky hack that pushed mobile viewport horizontally: */
+    /* position: sticky; */
+    /* left: 760px !important; */
   }
 
   
 
   .navItem {
     position: fixed;
-    top: 89px;
-    right: -100%;
-    width: 280px;
+    top: 90px;
+    right: 0;
+    /* Replaced right: -100% with GPU transform + visibility so closed drawer never causes horizontal overflow or off-screen positioning: */
+    /* right: -100%; */
+    width: min(280px, 80vw);
     height: calc(100vh - 90px);
     background: #f8fcff;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     padding-top: 60px;
-    transition: right 0.6s cubic-bezier(0.23, 1, 0.320, 1);
-    /* box-shadow: -10px 0 50px rgba(0,0,0,0.3); */
-    z-index: 99;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.320, 1), visibility 0s linear 0.35s;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+    z-index: 999;
     backdrop-filter: blur(20px);
   }
 
   .navItem.navActive {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.320, 1), visibility 0s;
   }
 
   .navLink h4 {
     margin: 20px 0;
     opacity: 0;
     transform: translateX(50px) scale(0.8);
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.320, 1);
   }
 
-  .navItem.navActive .navLink:nth-child(1) h4 { transition-delay: 0.2s; }
-  .navItem.navActive .navLink:nth-child(2) h4 { transition-delay: 0.3s; }
-  .navItem.navActive .navLink:nth-child(3) h4 { transition-delay: 0.4s; }
-  .navItem.navActive .navLink:nth-child(4) h4 { transition-delay: 0.5s; }
-  .navItem.navActive .navLink:nth-child(5) h4 { transition-delay: 0.6s; }
+  .navItem.navActive .navLink:nth-child(1) h4 { transition-delay: 0.05s; }
+  .navItem.navActive .navLink:nth-child(2) h4 { transition-delay: 0.1s; }
+  .navItem.navActive .navLink:nth-child(3) h4 { transition-delay: 0.15s; }
+  .navItem.navActive .navLink:nth-child(4) h4 { transition-delay: 0.2s; }
+  .navItem.navActive .navLink:nth-child(5) h4 { transition-delay: 0.25s; }
 
   .navItem.navActive .navLink h4 {
     opacity: 1;
@@ -304,21 +359,25 @@
 }
 
 
-@media (max-width: 385px)
+@media (max-width: 420px)
 {
   .logoText{
     /* border: 1px solid red; */
-    /* font-size: 25px; */
-    margin-left: -15px !important;
-
+    font-size: 24px;
+    padding: 6px 10px;
+    margin: 0 6px;
+    /* Replaced negative margin-left hack: */
+    /* margin-left: -15px !important; */
   }
 
   .menuIcon{
-     /* display: flex; */
-    position: absolute;
-    /* border: 1px solid red; */
-    top: 20px;
-    left: 210px !important;
+    font-size: 24px;
+    padding: 8px;
+    margin-left: auto;
+    /* Replaced absolute left: 210px hack that sat next to logo instead of right edge: */
+    /* position: absolute; */
+    /* top: 20px; */
+    /* left: 210px !important; */
   }
 
  
@@ -329,8 +388,12 @@
 
   .mainNav{
     /* border: 1px solid red !important; */
-    padding: 0;
+    padding: 0 14px;
     margin: 0 !important;
+  }
+
+  .mainNav img {
+    width: 96px;
   }
 }
 
@@ -355,7 +418,8 @@
   transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
   border-radius: 50px;
   /* background: rgba(255, 255, 255, 0.7); */
-  backdrop-filter: blur(10px);
+  /* Optimization note: Removed redundant nested backdrop-filter on transparent nav links (.mainNav already applies backdrop-filter): */
+  /* backdrop-filter: blur(10px); */
   overflow: hidden;
   color: #333;
 }
@@ -391,5 +455,3 @@
 .navLink:hover h4::before {
   left: 100%; /* shimmer continue */
 }
-
-

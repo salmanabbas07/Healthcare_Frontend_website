@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { memo } from 'react'
 import Facilities from '../facilities/Facilities'
 import Appointment from '../appointment/Appointment'
 import SimpleSlider from '../testimonial/SimpleSlider1'
 
-export default function Sevice() {
+function Sevice() {
   return (
     <div>
         <Facilities/>
@@ -13,3 +13,5 @@ export default function Sevice() {
     </div>
   )
 }
+
+export default memo(Sevice);

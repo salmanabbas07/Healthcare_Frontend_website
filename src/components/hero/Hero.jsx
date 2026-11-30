@@ -1,8 +1,8 @@
 // src/components/Hero.jsx
-import React from "react";
+import React, { memo } from "react";
 import "./Hero.modules.css";
 
-export default function Hero() {
+function Hero() {
   return (
     <div>
       <section className="hero">
@@ -23,3 +23,4 @@ export default function Hero() {
   );
 }
 
+export default memo(Hero);

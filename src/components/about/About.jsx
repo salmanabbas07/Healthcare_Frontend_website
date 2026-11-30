@@ -1,18 +1,35 @@
 // src/components/About.jsx
-import React from "react";
+import React, { memo } from "react";
 // import "./About.css";
 import "./About.modules.css";
+import { FaUserDoctor, FaBedPulse, FaMicroscope, FaTruckMedical } from "react-icons/fa6";
+// Unused imports preserved per code-preservation guidelines (Healthcare and Ourdoctor are rendered by Home/Ab instead of About):
 import Healthcare from "../healthcare/Healthcare";
 import Ourdoctor from "../ourdoctor/Ourdoctor";
 
+void Healthcare;
+void Ourdoctor;
 
-
-export default function About() {
+function About({ eager = false }) {
   return (
     <section id="about">
       <div id="about_flex">
         <div id="about_img">
-          <img src="./images/scope.jpg" alt="a" />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/images/opt/scope-600.webp 600w, /images/opt/scope-1000.webp 1000w"
+              sizes="(max-width: 900px) 90vw, 40vw"
+            />
+            <img
+              src="/images/opt/scope-800.jpg"
+              alt="a"
+              width={1000}
+              height={668}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </picture>
         </div>
         <div id="about_us" className="p-3">
           <h2>ABOUT US</h2>
@@ -33,18 +50,22 @@ export default function About() {
 
           <div id="about_icon">
             <i className="fas fa-user-md" id="about-icon">
+              <FaUserDoctor aria-hidden="true" />
               <h2 className="text-dark mt-3">Qualified</h2>
               <h2 id="icon_h2">Doctor</h2>
             </i>
             <i className="fa-solid fa-bed-pulse" id="about-icon">
+              <FaBedPulse aria-hidden="true" />
               <h2 className="text-dark mt-3">Emergency</h2>
               <h2 id="icon_h2">Services</h2>
             </i>
             <i className="fa-solid fa-microscope" id="about-icon">
+              <FaMicroscope aria-hidden="true" />
               <h2 className="text-dark mt-3">Accurate</h2>
               <h2 id="icon_h2">Testing</h2>
             </i>
             <i className="fa-solid fa-truck-medical" id="about-icon">
+              <FaTruckMedical aria-hidden="true" />
               <h2 className="text-dark mt-3">Free</h2>
               <h2 id="icon_h2">Ambulance</h2>
             </i>
@@ -57,3 +78,4 @@ export default function About() {
   )
 }
 
+export default memo(About);

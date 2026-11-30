@@ -178,11 +178,22 @@
 
   .footer-col {
     max-width: 100%;
+    width: 100%;
+    align-items: center;
+  }
+
+  .footer-col-newsletter .footer-col {
+    width: 100%;
+    align-items: center;
+  }
+
+  .follow-header {
     align-items: center;
   }
 
   .location-holder {
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .newsletter-box {

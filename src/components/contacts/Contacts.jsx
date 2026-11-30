@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { FaPhoneAlt, FaEnvelope, FaTelegramPlane } from "react-icons/fa";
 // import "./Contacts.css";
 import "./Contacts.modules.css";
@@ -45,6 +45,7 @@ function Contacts() {
       <div className="map-section">
         <div className="map-wrapper">
           <iframe
+            title="Medix Hospital Location Map"
             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3558.960393994174!2d80.8756601!3d26.8729994!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bffec1bf73e65%3A0x89b2a062442b63b2!2sMedix%20Hospital!5e0!3m2!1sen!2sin!4v1767178806314!5m2!1sen!2sin"
             width="1500"
             height="750"
@@ -75,4 +76,4 @@ function Contacts() {
   );
 }
 
-export default Contacts;
+export default memo(Contacts);

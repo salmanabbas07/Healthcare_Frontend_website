@@ -1,9 +1,17 @@
+/* Note: Earlier duplicate .hero/.hero::before/.heroContent declarations are preserved below for reference; overridden by the refined block further down. */
 .hero {
   height: 100vh;
   min-height: 600px;
   width: 100%;
-  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
-              url("../images/mainbg.jpeg");
+  /* Replaced unresolvable relative CSS path ../images/mainbg.jpeg with root-absolute optimized image-set: */
+  /* background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("../images/mainbg.jpeg"); */
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+              url("/images/opt/mainbg-desktop.jpg");
+  background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+              image-set(
+                url("/images/opt/mainbg-desktop.webp") type("image/webp"),
+                url("/images/opt/mainbg-desktop.jpg") type("image/jpeg")
+              );
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
@@ -220,7 +228,13 @@
   }
 
   .heroButtons {
-    width: 80%;
+    width: 90%;
+  }
+
+  .heroBtn {
+    padding: 18px 24px;
+    min-width: 180px;
+    white-space: nowrap;
   }
 }
 
@@ -263,7 +277,12 @@
   min-height: 700px; /* Neeche space badhaya */
   width: 100%;
   background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
-              url("../images/mainbg.jpeg");
+              url("/images/opt/mainbg-desktop.jpg");
+  background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+              image-set(
+                url("/images/opt/mainbg-desktop.webp") type("image/webp"),
+                url("/images/opt/mainbg-desktop.jpg") type("image/jpeg")
+              );
   background-repeat: no-repeat;
   background-size: cover;
   /* IMAGE KO UPER SE START + FULL VISIBILITY */
@@ -307,17 +326,29 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+                image-set(
+                  url("/images/opt/mainbg-mobile.webp") type("image/webp"),
+                  url("/images/opt/mainbg-mobile.jpg") type("image/jpeg")
+                );
+  }
+}
+
 /* MOBILE PERFECT FIX */
 @media (max-width: 900px) {
   .hero {
     background-position: center 15%; /* Mobile me bhi uper focus */
     background-attachment: scroll;
-    min-height: 80vh; /* Flexible height */
+    height: auto;
+    min-height: 75vh; /* Flexible height without clipping on short screens */
     padding-top: 20px;
+    padding-bottom: 70px;
   }
   
   .heroContent {
-    padding: 60px 20px 40px; /* Top padding zyada */
+    padding: 40px 20px; /* Balanced vertical center now that .navbarBox reserves 90px */
     align-items: center;
   }
 }
@@ -325,6 +356,10 @@
 @media (max-width: 500px) {
   .hero {
     background-position: center 10%; /* Chhote screen uper zyada */
-    min-height: 75vh;
+    min-height: 70vh;
+  }
+
+  .heroSubtitle {
+    margin-bottom: 40px;
   }
 }

@@ -4,6 +4,12 @@
     box-sizing: border-box;
 }
 
+/* Prevent horizontal overflow globally across all routes without breaking sticky positioning */
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
 .boss{
     display: flex;
     flex-direction: column;

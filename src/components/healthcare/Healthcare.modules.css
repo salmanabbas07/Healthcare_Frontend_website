@@ -95,9 +95,9 @@
 }
 
 /* =========================
-   MOBILE (≤576px)
+   MOBILE (≤575px)
 ========================= */
-@media (min-width:200px) and (max-width: 500px) {
+@media (min-width:200px) and (max-width: 575px) {
 
     #find-doctor h1{
         font-size: 2rem;
@@ -145,19 +145,23 @@
     }
 
     #find-doctor{
-        margin-top: 1350px;
+        /* Replaced 1350px top margin hack now that #about and #our_doctor expand naturally: */
+        /* margin-top: 1350px; */
+        margin-top: 50px;
     }
 }
 
 /* =========================
-   TABLET (≤768px)
+   TABLET (576px–1000px)
 ========================= */
-@media (min-width: 500px) and (max-width:1000px) {
+@media (min-width: 576px) and (max-width:1000px) {
 
     #find-doctor{
         /* margin: 0 !important; */
         /* border: 1px solid red; */
-        margin-top: 450px;
+        /* Replaced 450px top margin hack now that #about and #our_doctor expand naturally (prevents overlap/void): */
+        /* margin-top: 450px; */
+        margin-top: 60px;
        
     }
 
@@ -166,23 +170,26 @@
     }
 
     #drop{
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         /* border: 1px solid red; */
         flex-direction: row;
         width: 100%;
     }
 
     #select{
-        width: 25%;
+        width: 28%;
+        min-width: 130px;
     }
 
     #inp input{
-        width: 60%;
+        flex: 1;
+        width: auto;
         /* border-radius: 10px; */
     }
 
     #inp button{
-        width: 15% !important;
+        width: auto !important;
+        min-width: 110px;
         /* margin-top: 10px; */
         border-radius: 0px 10px 10px 0px;
     }
@@ -212,4 +219,3 @@
     
 
 }
-

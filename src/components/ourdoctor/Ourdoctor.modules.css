@@ -45,11 +45,23 @@
 
 @media (min-width:200px) and (max-width:1000px)
 {
+    /* Allow #our_doctor to grow naturally when cards stack vertically so it never overlaps #find-doctor */
+    #our_doctor{
+        height: auto;
+        margin-top: 60px;
+        padding: 0 15px;
+    }
+
+    #our_doctor h1{
+        font-size: clamp(28px, 6vw, 46px);
+    }
+
     #doctor_card{
         flex-direction: column;
+        align-items: center;
+        gap: 30px;
         /* border: 1px solid red; */
         height: auto;
         padding: 5px;
     }
 }
-

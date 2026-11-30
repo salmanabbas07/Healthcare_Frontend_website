@@ -1,10 +1,49 @@
-import React from "react";
+import React, { memo } from "react";
 // import { Outlet } from "react-router";
 import { FaUserDoctor, FaBedPulse } from "react-icons/fa6";
 import { FaStethoscope, FaAmbulance } from "react-icons/fa";
 import { GiMedicines } from "react-icons/gi";
 import { MdBloodtype } from "react-icons/md";
 import "./Facilities.modules.css";
+
+const FACILITIES_LIST = [
+  {
+    Icon: FaUserDoctor,
+    title: "Emergency Care",
+    description:
+      "24/7 emergency medical services with trained doctors and staff to handle critical situations quickly, safely, and effectively.",
+  },
+  {
+    Icon: FaBedPulse,
+    title: "Operation & Surgery",
+    description:
+      "Advanced surgical procedures performed by experienced surgeons using modern equipment and high safety standards.",
+  },
+  {
+    Icon: FaStethoscope,
+    title: "Outdoor Checkup",
+    description:
+      "Regular outpatient checkups with expert doctors to diagnose health issues early and provide timely medical advice.",
+  },
+  {
+    Icon: FaAmbulance,
+    title: "Ambulance Service",
+    description:
+      "Fast and reliable ambulance services equipped with essential life-support facilities for emergency patient transportation.",
+  },
+  {
+    Icon: GiMedicines,
+    title: "Medicine & Pharmacy",
+    description:
+      "In-house pharmacy providing genuine medicines and healthcare products prescribed by certified medical professionals.",
+  },
+  {
+    Icon: MdBloodtype,
+    title: "Blood Testing",
+    description:
+      "Accurate blood testing and diagnostic services using modern laboratories to ensure reliable and timely reports.",
+  },
+];
 
 function Facilities() {
   return (
@@ -20,74 +59,21 @@ function Facilities() {
 
       {/* Cards Section */}
       <div className="cards-card">
-        <div className="facilities-card">
-          <div className="symbol">
-            <FaUserDoctor />
-          </div>
-          <h3>Emergency Care</h3>
-          <p>
-            24/7 emergency medical services with trained doctors and staff to handle
-            critical situations quickly, safely, and effectively.
-          </p>
-        </div>
-
-        <div className="facilities-card">
-          <div className="symbol">
-            <FaBedPulse />
-          </div>
-          <h3>Operation & Surgery</h3>
-          <p>
-            Advanced surgical procedures performed by experienced surgeons using
-            modern equipment and high safety standards.
-          </p>
-        </div>
-
-        <div className="facilities-card">
-          <div className="symbol">
-            <FaStethoscope />
-          </div>
-          <h3>Outdoor Checkup</h3>
-          <p>
-            Regular outpatient checkups with expert doctors to diagnose health issues
-            early and provide timely medical advice.
-          </p>
-        </div>
-
-        <div className="facilities-card">
-          <div className="symbol">
-            <FaAmbulance />
-          </div>
-          <h3>Ambulance Service</h3>
-          <p>
-            Fast and reliable ambulance services equipped with essential life-support
-            facilities for emergency patient transportation.
-          </p>
-        </div>
-
-        <div className="facilities-card">
-          <div className="symbol">
-            <GiMedicines />
-          </div>
-          <h3>Medicine & Pharmacy</h3>
-          <p>
-            In-house pharmacy providing genuine medicines and healthcare products
-            prescribed by certified medical professionals.
-          </p>
-        </div>
-
-        <div className="facilities-card">
-          <div className="symbol">
-            <MdBloodtype />
-          </div>
-          <h3>Blood Testing</h3>
-          <p>
-            Accurate blood testing and diagnostic services using modern laboratories
-            to ensure reliable and timely reports.
-          </p>
-        </div>
+        {FACILITIES_LIST.map((item) => {
+          const IconComponent = item.Icon;
+          return (
+            <div className="facilities-card" key={item.title}>
+              <div className="symbol">
+                <IconComponent />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-export default Facilities;
+export default memo(Facilities);

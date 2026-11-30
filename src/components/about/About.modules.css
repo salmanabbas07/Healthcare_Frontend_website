@@ -1,7 +1,10 @@
 #about {
     width: 100%;
     /* border: 1px solid red; */
-    height: 570px;
+    /* Replaced fixed height: 570px with min-height so content at 1440px never overflows below #about: */
+    /* height: 570px; */
+    min-height: 570px;
+    height: auto;
     margin-top: 50px;
 
 }
@@ -22,6 +25,11 @@
 
 }
 
+#about_img picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 
 #about_img img {
     width: 500px;
@@ -72,6 +80,7 @@
 
 #about_icon i {
     font-size: 55px;
+    font-style: normal;
     color: #13c5dd;
     /* border: 1px solid red; */
     width: 180px;
@@ -98,6 +107,7 @@
 }
 
 
+#about-icon h2,
 #about-icon :last-child {
     font-family: sans-serif;
     font-weight: bold;
@@ -182,13 +192,21 @@
 
 
 
-@media (max-width:900px) {
+@media (max-width:899px) {
+    /* Allow #about to expand naturally so #about_icon never overflows below into the next section */
+    #about {
+        height: auto !important;
+        margin-bottom: 30px;
+    }
+
     #about_flex {
         flex-direction: column;
+        gap: 24px;
     }
 
     #about_img {
         width: 90%;
+        height: 400px;
         margin-left: 0;
         text-align: center;
     }
@@ -205,15 +223,18 @@
     #about_icon {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-       width: 100% !important;
+        width: 100% !important;
         /* flex-wrap: wrap; */
         gap: 20px;
         height: auto;
+        justify-items: center;
         /* border: 1px solid red;   */  
     }
 
     #about_icon i{
-        margin-left: 70px;
+        /* Replaced fixed margin-left: 70px with centered grid placement to avoid horizontal clipping on 577-899px: */
+        /* margin-left: 70px; */
+        margin-left: 0;
     }
 }
 
@@ -228,9 +249,18 @@
         margin-top: 30px;
         /* border: 1px solid red !important; */
         width: 100% !important;
-        height: auto;
+        height: auto !important;
         display: flex;
         align-items: center;
+    }
+
+    #about_img {
+        width: 92%;
+        height: 260px;
+    }
+
+    #about_us {
+        width: 95%;
     }
 
     #about_us h1 {
@@ -256,6 +286,7 @@
 /* Icon Hover Animation - Responsive Safe */
 #about_icon i {
     font-size: 55px;
+    font-style: normal;
     color: #13c5dd;
     width: 180px;
     height: 180px;

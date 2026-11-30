@@ -1,12 +1,15 @@
-import React, { useState, useEffect } from 'react'
+import React, { memo } from 'react'
 import "./Healthcare.modules.css"; // Fix: .module.css add kiya
 
-export default function Healthcare() {
-  const [isVisible, setIsVisible] = useState(false);
+// Optimization note: Removed synchronous setIsVisible(true) inside useEffect (previously caused ESLint react-hooks/set-state-in-effect error and an unnecessary cascading double-render on mount). Moreover, fade-in-up / slide-in-left / slide-in-right / delay-1 / hover-* classes are not defined in Healthcare.modules.css. Original code kept commented for reference:
+// import { useState, useEffect } from 'react'
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+function Healthcare() {
+  // const [isVisible, setIsVisible] = useState(false);
+  // useEffect(() => {
+  //   setIsVisible(true);
+  // }, []);
+  const isVisible = true;
 
   return (
     <div id='find-doctor'>
@@ -23,7 +26,7 @@ export default function Healthcare() {
 
         <div id="inp">
           <div id="drop">
-            <select id='select' className='p-3 hover-scale'>
+            <select id='select' className='p-3 hover-scale' aria-label="Department">
               <option value="">Department</option>
               <option value="ortho">Orthopedics</option>
               <option value="cardio">Cardiology</option>
@@ -42,3 +45,5 @@ export default function Healthcare() {
     </div>
   )
 }
+
+export default memo(Healthcare);

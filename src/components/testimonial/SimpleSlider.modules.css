@@ -18,11 +18,11 @@
 }
 .excellent{
     color: #1D2A4D;
-    font-size: 60px;
-    padding-top: 25px;
+    font-size: clamp(30px, 6vw, 60px);
+    padding: 25px 15px 0;
 }
 
 
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }

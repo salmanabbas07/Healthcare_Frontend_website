@@ -1,12 +1,29 @@
-import React from 'react'
+import React, { memo } from 'react'
 import "./Card.modules.css";
+import { getOptimizedImageSources } from "../../../utils/mediaHelpers";
 
-
-export default function Card({images , title1 , title2 , title3 , title4}) { 
+function Card({images , title1 , title2 , title3 , title4, eager = false}) { 
+    const { webpSrcSet, fallback } = getOptimizedImageSources(images, { smallW: 400, largeW: 760, fallbackW: 480 });
     return (
         <div>
             <div id="medial_box">
-                <img src={images} alt="" height={200} width={200}/>
+                <picture>
+                    {webpSrcSet && (
+                        <source
+                            type="image/webp"
+                            srcSet={webpSrcSet}
+                            sizes="(max-width: 576px) 92vw, (max-width: 1000px) 46vw, 360px"
+                        />
+                    )}
+                    <img
+                        src={fallback}
+                        alt={title1 || ""}
+                        height={320}
+                        width={360}
+                        loading={eager ? "eager" : "lazy"}
+                        decoding="async"
+                    />
+                </picture>
 
                 <div id="medical-heading">
                     <h3 align="center" className='fw-bold fs-3 text-dark' id='h1'>{title1}</h3><br />
@@ -21,3 +38,5 @@ export default function Card({images , title1 , title2 , title3 , title4}) {
         </div>
     )
 }
+
+export default memo(Card);

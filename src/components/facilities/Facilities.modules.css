@@ -131,6 +131,12 @@
   }
 }
 
+@media (max-width: 1199px) {
+  .facility {
+    margin-bottom: 60px;
+  }
+}
+
 @media (max-width: 1200px) {
   .cards-card {
     grid-template-columns: repeat(2, 1fr);
@@ -192,7 +198,10 @@
   }
 
   .facility {
-    margin-top: 900px;
+    /* Removed 900px top margin hack now that #about expands naturally (eliminates giant white void on /facilities): */
+    /* margin-top: 900px; */
+    margin-top: 30px;
+    margin-bottom: 50px;
   }
 
   .paragraph {
@@ -223,6 +232,7 @@
 @media (max-width: 570px) {
   .facility {
     margin-top: 0px !important;
+    padding: 0 12px;
   }
 
   .head {
@@ -234,12 +244,12 @@
   }
 
   .cards-card {
-    padding: 25px;
-    gap: 30px;
+    padding: 15px;
+    gap: 25px;
   }
 
   .facilities-card {
-    padding: 30px;
+    padding: 28px 20px;
   }
 
   .symbol {
@@ -256,4 +266,3 @@
     font-size: 16px;
   }
 }
-  

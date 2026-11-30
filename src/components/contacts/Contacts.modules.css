@@ -10,7 +10,9 @@
    MAIN WRAPPER
    ======================= */
 .contact {
-  margin-bottom: 600px;
+  /* Replaced 600px bottom margin hack (created a giant blank gap above footer) now that .contact-form sits in natural flow: */
+  /* margin-bottom: 600px; */
+  margin-bottom: 60px;
   width: 100%;
 }
 
@@ -103,6 +105,8 @@
   font-size: 20px;
   color: #333;
   text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* =======================
@@ -120,6 +124,8 @@
   height: 460px;
   margin-top: -120px;
   position: relative;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .map-wrapper iframe {
@@ -207,20 +213,38 @@
 /* =======================
    TABLET
    ======================= */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .cards-container {
     grid-template-columns: repeat(2, 1fr);
-    padding: 80px 40px;
+    padding: 40px 30px;
     margin-top: 0;
+    gap: 25px;
   }
 
   .form-row {
     flex-direction: column;
   }
 
+  .map-section {
+    margin: 30px 0;
+  }
+
+  .map-wrapper {
+    width: 90%;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .map-wrapper iframe {
+    height: 350px;
+    display: block;
+  }
+
   .contact-form {
     width: 90%;
-    margin-top: -100px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
   }
 
   .para {
@@ -231,22 +255,27 @@
 /* =======================
    MOBILE
    ======================= */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .cards-container {
     grid-template-columns: 1fr;
-    padding: 40px 20px;
+    padding: 30px 15px;
+    gap: 20px;
   }
 
   .map-wrapper {
-    width: 95%;
-    height: 300px;
+    width: 94%;
+    height: auto;
     margin-top: 0;
   }
 
+  .map-wrapper iframe {
+    height: 280px;
+  }
+
   .contact-form {
-    width: 95%;
-    margin-top: 20px;
-    padding: 25px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 25px 18px;
   }
 
   .para {
@@ -269,9 +298,3 @@
     height: auto;       /* allow natural height */
   }
 }
-
-
-
-
-
-
