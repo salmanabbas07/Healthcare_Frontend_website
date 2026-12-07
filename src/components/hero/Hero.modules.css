@@ -171,7 +171,7 @@
 
 @media (max-width: 900px) {
   .hero {
-    background-position: center 15%;
+    background-position: right center;
     height: auto;
     min-height: 520px;
     max-height: none;
@@ -191,7 +191,6 @@
 
 @media (max-width: 500px) {
   .hero {
-    background-position: center 12%;
     min-height: 440px;
     padding: 36px 0 60px;
   }
