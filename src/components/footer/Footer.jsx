@@ -28,7 +28,10 @@ function Footer() {
       setNewsletterStatus({ type: 'error', text: 'Please enter a valid email address.' });
       return;
     }
-    setNewsletterStatus({ type: 'success', text: 'Thank you for subscribing to Medix updates.' });
+    setNewsletterStatus({
+      type: 'success',
+      text: 'Thank you for trying our website! This is a demo project, and form submissions are currently not connected to a backend. No information has been sent or stored.',
+    });
     setNewsletterEmail('');
   };
 

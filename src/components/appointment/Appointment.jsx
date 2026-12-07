@@ -41,7 +41,7 @@ function Appointment() {
 
     setStatus({
       type: 'success',
-      text: `Appointment booked for ${trimmedName} with ${doctor} on ${date} at ${time}.`,
+      text: 'Thank you for your interest! This is a demo appointment form. Backend integration is not available, so your appointment has not been booked.',
     });
     setFormData(INITIAL_FORM);
   };

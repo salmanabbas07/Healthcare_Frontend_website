@@ -39,7 +39,7 @@ function Contacts() {
 
     setStatus({
       type: "success",
-      text: `Thank you, ${trimmedName}! Your message has been received.`,
+      text: "Thank you for trying our website! This is a demo project, and form submissions are currently not connected to a backend. No information has been sent or stored.",
     });
     setFormData(INITIAL_CONTACT_FORM);
   };
