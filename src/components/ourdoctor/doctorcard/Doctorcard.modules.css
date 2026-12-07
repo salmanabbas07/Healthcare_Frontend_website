@@ -1,291 +1,205 @@
-/* MAIN CARD - Lift + Glow */
+/* MAIN CARD */
 #d-card {
-    width: 45%;
-    height: 400px;
-    border: 1px solid #ccc;
+    flex: 1 1 0;
+    max-width: 640px;
+    min-height: 400px;
+    height: auto;
+    border: var(--card-border);
     display: flex;
     flex-direction: row;
-    border-radius: 15px;
-    background: linear-gradient(145deg, #e5e5e5, #f5f5f5);
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border-radius: var(--radius-large);
+    background: var(--card-background);
+    transition: var(--transition-normal);
+    box-shadow: var(--card-shadow);
     position: relative;
     overflow: hidden;
 }
 
 #d-card:hover {
-    transform: translateY(-15px) scale(1.02);
-    box-shadow: 
-        0 35px 70px rgba(19, 197, 221, 0.3),
-        0 20px 40px rgba(0,0,0,0.2);
-    border-color: rgba(19, 197, 221, 0.4);
+    transform: translateY(-4px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--card-hover-border);
 }
 
-/* DOCTOR IMAGE - Zoom + Shine */
+/* DOCTOR IMAGE */
 #d-card .d-card-pic {
-    width: 50%;
-    height: 100%;
+    width: 46%;
+    min-height: 400px;
     display: block;
     flex-shrink: 0;
+    overflow: hidden;
 }
 
 #d-card img {
     width: 100%;
     height: 100%;
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-    /* Preserve exact desktop curved-right portrait appearance independently of SimpleSlider1 lazy load: */
+    border-top-left-radius: var(--radius-large);
+    border-bottom-left-radius: var(--radius-large);
     border-top-right-radius: 100%;
     border-bottom-right-radius: 100%;
     object-fit: cover;
-    transition: all 0.5s ease;
-    position: relative;
+    object-position: top center;
+    transition: var(--transition-normal);
+    display: block;
 }
 
 #d-card:hover img {
-    transform: scale(1.08);
-    filter: brightness(1.1) saturate(1.2);
-    box-shadow: inset 0 0 50px rgba(255,255,255,0.3);
+    transform: scale(1.03);
 }
 
 /* HEADING SECTION */
 #d-heading {
-    width: 55%;
+    width: 54%;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding: 20px;
-    transition: all 0.3s ease;
+    padding: 28px 24px;
+    text-align: center;
+    transition: var(--transition-normal);
 }
 
-#d-card:hover #d-heading {
-    background: linear-gradient(135deg, rgba(19,197,221,0.05), rgba(19,197,221,0.02));
-}
-
-/* DOCTOR NAME - Bounce Effect */
 #d-heading h1 {
-    font-weight: bold;
-    font-size: 30px;
-    margin: 0 0 10px 0;
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    transform: translateY(0);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--dark-navy);
+    margin: 0 0 8px 0;
+    transition: var(--transition-normal);
 }
 
 #d-card:hover #d-heading h1 {
-    transform: translateY(-8px) scale(1.05);
-    color: #1d2a4d;
-    text-shadow: 0 3px 10px rgba(19, 197, 221, 0.3);
+    color: var(--primary-blue);
 }
 
-/* SPECIALIZATION - Glow */
 #d-heading h3 {
-    font-weight: bold;
-    color: #13c5dd;
-    font-size: 18px;
-    margin: 0 0 15px 0;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--primary-pink);
+    font-size: 17px;
+    margin: 0 0 14px 0;
+    transition: var(--transition-normal);
 }
 
-#d-card:hover #d-heading h3 {
-    color: #0fa0b5;
-    transform: scale(1.08);
-    text-shadow: 0 2px 8px rgba(19, 197, 221, 0.4);
-}
-
-/* DESCRIPTION */
 #d-heading p {
     text-align: center;
-    padding: 0 10px;
-    margin: 0 0 20px 0;
-    color: #666;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    opacity: 0.9;
+    padding: 0 6px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    line-height: 1.6;
+    transition: var(--transition-normal);
 }
 
-#d-card:hover #d-heading p {
-    opacity: 1;
-    color: #444;
-}
-
-/* HR GLOW LINE */
 #d-heading hr {
     width: 80%;
-    margin: 20px auto;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #13c5dd, transparent);
+    margin: 18px auto;
+    height: 1.5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--primary-blue) 45%, transparent),
+        color-mix(in srgb, var(--primary-pink) 45%, transparent),
+        transparent
+    );
     border: none;
-    transition: all 0.3s ease;
+    transition: var(--transition-normal);
 }
 
-#d-card:hover #d-heading hr {
-    width: 100%;
-    box-shadow: 0 0 15px rgba(19, 197, 221, 0.6);
-}
-
-/* SOCIAL ICONS - Spin + Pulse */
+/* SOCIAL ICONS */
 #d-icon {
     width: 100%;
-    height: 80px;
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
 }
 
-#d-icon i {
-    width: 55px;
-    height: 55px;
-    color: white;
-    background: linear-gradient(135deg, #13c5dd, #0fa0b5);
+#d-icon a {
+    width: 44px;
+    height: 44px;
+    color: var(--text-light);
+    background: var(--blue-accent-gradient);
     border-radius: 50%;
-    font-size: 22px;
+    font-size: 18px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    box-shadow: 0 4px 15px rgba(19, 197, 221, 0.3);
+    transition: var(--transition-normal);
+    box-shadow: var(--card-shadow);
 }
 
-#d-icon i:hover {
-    transform: translateY(-10px) rotate(360deg) scale(1.15);
-    background: linear-gradient(135deg, #0fa0b5, #0d8aa0);
-    box-shadow: 
-        0 15px 35px rgba(19, 197, 221, 0.5),
-        0 0 25px rgba(19, 197, 221, 0.4);
+#d-icon a:hover {
+    transform: translateY(-2px);
+    background: var(--primary-gradient);
+    box-shadow: var(--button-shadow);
 }
 
-
-
-
-@media (min-width:200px) and (max-width:767px) {
+/* LAPTOP (1001px - 1240px) */
+@media (min-width: 1001px) and (max-width: 1240px) {
     #d-card {
-        width: 100%;
-        max-width: 500px;
-        height: auto;
-        /* border: 1px solid red; */
-        flex-direction: column;
-        margin-top: 0;
-
+        min-height: 380px;
     }
 
     #d-card .d-card-pic {
-        width: 100%;
-        height: 360px;
-    }
-
-    #d-card img {
-        width: 100%;
-        height: 100%;
-        border-radius: 15px 15px 0 0;
-        /* margin-top: 200px; */
-        /* padding: 10px; */
+        width: 44%;
+        min-height: 380px;
     }
 
     #d-heading {
-        /* border: 1px solid red; */
-        width: 100%;
-        /* margin-top: 200px; */
-
+        width: 56%;
+        padding: 22px 18px;
     }
 
     #d-heading h1 {
-        margin-right: 0;
+        font-size: 24px;
     }
-
-    #d-heading h3 {
-        margin-right: 0;
-    }
-
-    #d-icon {
-        width: 100%;
-        justify-content: space-evenly;
-        /* border: 1px solid red; */
-        margin-left: 0;
-    }
-
-
 }
 
-@media (min-width:768px) and (max-width:1000px) {
+/* TABLET (768px - 1000px) */
+@media (min-width: 768px) and (max-width: 1000px) {
     #d-card {
+        flex: none;
         width: 100%;
-        max-width: 740px;
-        height: auto;
-        min-height: 380px;
-        margin-top: 0;
-      
+        max-width: 720px;
+        min-height: 360px;
     }
 
     #d-card .d-card-pic {
         width: 45%;
-        height: auto;
-        min-height: 380px;
+        min-height: 360px;
     }
 
-     #d-heading {
-        /* border: 1px solid red; */
+    #d-heading {
         width: 55%;
-        
-
     }
-
-    #d-heading h1 {
-        margin-right: 0;
-    }
-
-    #d-heading h3 {
-        margin-right: 0;
-    }
-
-    #d-icon {
-        width: 100%;
-        justify-content: space-evenly;
-        /* border: 1px solid red; */
-        margin-left: 0;
-    }
-
-
 }
 
-@media (min-width:1001px) and (max-width:1400px)
-{
-     #d-card {
-        width: 49% !important;
-        height: auto;
-        margin-top: 50px;
-        /* border: 1px solid red; */
-      
+/* MOBILE (<= 767px) */
+@media (max-width: 767px) {
+    #d-card {
+        flex: none;
+        width: 100%;
+        max-width: 440px;
+        min-height: 0;
+        flex-direction: column;
     }
 
-     #d-card .d-card-pic {
-        width: 50%;
-        height: auto;
-        min-height: 400px;
+    #d-card .d-card-pic {
+        width: 100%;
+        height: 290px;
+        min-height: 0;
     }
 
-     #d-heading {
-        /* border: 1px solid red; */
-        width: 55%;
-        
+    #d-card img {
+        border-radius: var(--radius-large) var(--radius-large) 0 0;
+    }
 
+    #d-heading {
+        width: 100%;
+        padding: 24px 20px;
     }
 
     #d-heading h1 {
-        margin-right: 0;
+        font-size: 24px;
     }
-
-    #d-heading h3 {
-        margin-right: 0;
-    }
-
-    #d-icon {
-        width: 100%;
-        justify-content: space-evenly;
-        /* border: 1px solid red; */
-        margin-left: 0;
-    }
-
 }

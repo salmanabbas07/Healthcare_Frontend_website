@@ -2,10 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Medix Hospital - Best healthcare solution in your city. Book appointments, explore medical packages, and consult qualified doctors." />
-    <title>medixhospital</title>
+
+    <!-- Favicon setup: Medix Hospital ke brand colors aur M logo se match karne wale icons (purana vite.svg reference niche comment me rakha hai) -->
+    <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1664A6" />
+
+    <!-- Basic SEO tags: search engines ko clear title, description, indexing permission aur canonical URL dene ke liye -->
+    <!-- Purana title: <title>medixhospital</title> -->
+    <title>Medix Hospital | Best Healthcare Solution &amp; Maternity Care</title>
+    <meta name="description" content="Medix Hospital - Best healthcare solution in your city. Book doctor appointments, explore medical packages, 24/7 emergency care, and maternity services." />
+    <meta name="robots" content="index, follow" />
+    <!-- Note: Agar aapka Vercel URL alag ho toh canonical aur Open Graph URLs me apna exact live domain update kar sakte hain -->
+    <link rel="canonical" href="https://medixhospital.vercel.app/" />
+
+    <!-- Open Graph tags: WhatsApp, Facebook, LinkedIn par link share karte waqt accha preview dikhane ke liye -->
+    <meta property="og:title" content="Medix Hospital | Best Healthcare Solution &amp; Maternity Care" />
+    <meta property="og:description" content="Trusted healthcare and maternity care with qualified doctors, 24/7 emergency services, diagnostic lab testing, and affordable medical packages." />
+    <meta property="og:image" content="https://medixhospital.vercel.app/images/opt/mainbg-desktop.jpg" />
+    <meta property="og:url" content="https://medixhospital.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Medix Hospital" />
+
     <!-- Preload critical above-the-fold hero background & logo for faster FCP/LCP -->
     <link rel="preload" as="image" href="/images/opt/mainbg-desktop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/images/opt/mainbg-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />

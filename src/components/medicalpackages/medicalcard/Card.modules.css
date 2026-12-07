@@ -1,49 +1,52 @@
 /* =====================
    CARD BOX
 ===================== */
-#medical_packages_heading{
-    /* border: 1px solid red; */
+#medical_packages_heading {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 0 16px;
 }
 
-
-/* Note: Unused class preserved per code-preservation guidelines (not referenced in JSX): */
-.medical-text {
-  color: #6c757d;
-  font-size: 17px;
-  margin-top: 12px;
+#medical_packages_heading h1 {
+    border-bottom: 3px solid var(--primary-blue);
+    padding-bottom: 4px;
+    color: var(--primary-pink);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
 }
 
-
-
-#medical_packages_heading h1{
-    border-bottom: 4px solid rgb(165, 164, 164);
-    color: #14c6dc;
-    font-size: 25px;
-}
-
-#medical_packages_heading h2{
-    /* border: 1px solid red; */
-    color: #1d2a4d;
+#medical_packages_heading h2 {
+    color: var(--dark-navy);
     text-align: center;
 }
 
-
+.packages-subtitle {
+    margin-top: 1.5rem;
+}
 
 #medial_box {
     width: 100%;
     max-width: 360px;
-    margin: auto;
-    margin-top: 40px;
-    border-radius: 15px;
-    background-color: rgb(241, 241, 241);
-    box-shadow: 0 0 10px #ddd;
+    margin: 24px auto 12px;
+    border-radius: var(--radius-large);
+    background-color: var(--card-background);
+    border: var(--card-border);
+    box-shadow: var(--card-shadow);
     overflow: hidden;
-    height: 700px;
-    /* border: 1px solid red; */
+    min-height: 590px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 28px;
+    transition: var(--transition-normal);
+}
+
+#medial_box:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--card-hover-border);
 }
 
 /* =====================
@@ -53,41 +56,84 @@
 #medial_box picture {
     display: block;
     width: 100%;
+    overflow: hidden;
 }
 
 #medial_box img {
     width: 100%;
-    height: 320px;
+    height: 300px;
     object-fit: cover;
-    /* border: 1px solid red; */
-    border-radius: 0 !important;
+    border-radius: 0;
+    display: block;
 }
 
 /* =====================
    TEXT
 ===================== */
 
+#medical-heading {
+    padding: 0 18px;
+    text-align: center;
+}
+
 #h1,
 #h2,
 #h3,
 #h4 {
-    color: gray;
+    color: var(--text-secondary);
     line-height: 1.4;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 400;
+    margin: 0 0 10px;
+    text-align: center;
 }
 
+.package-title,
 #h1 {
-    margin-top: 25px;
+    margin-top: 24px;
+    margin-bottom: 14px;
+    color: var(--dark-navy);
+    font-weight: 700;
+    font-size: calc(1.3rem + 0.6vw);
+}
+
+@media (min-width: 1200px) {
+    .package-title,
+    #h1 {
+        font-size: 1.75rem;
+    }
 }
 
 /* =====================
    BUTTON
 ===================== */
 
+.package-apply-btn,
 #apply_btn {
-    display: block;
-    margin: 20px auto;
-    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 0;
+    width: 50%;
+    min-width: 160px;
+    padding: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    background-color: transparent;
+    transition: var(--transition-normal);
+}
+
+.package-apply-btn:hover,
+#apply_btn:hover {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: var(--text-light);
+    transform: translateY(-2px);
+    box-shadow: var(--button-shadow);
 }
 
 /* =====================
@@ -96,59 +142,48 @@
 
 .slick-slider {
     width: 100%;
-    padding: 40px 0;
+    padding: 20px 0 40px;
 }
 
 .slick-slide {
     display: flex !important;
     justify-content: center;
+    padding: 8px 10px;
 }
-
-
 
 .slick-prev,
 .slick-next {
     position: absolute;
-    bottom: -70px;
+    bottom: -60px;
     top: auto;
     z-index: 10;
-    width: 45px;
-    height: 45px;
-    
+    width: 44px;
+    height: 44px;
 }
 
-
-
-
-/* LEFT ARROW */
 .slick-prev {
     left: 50%;
-    transform: translateX(-70px);
+    transform: translateX(-64px);
 }
 
-/* RIGHT ARROW */
 .slick-next {
     left: 50%;
     transform: translateX(20px);
 }
 
-/* ARROW ICON */
 .slick-prev:before,
 .slick-next:before {
-    font-size: 44px;
-    color: white;
+    font-size: 40px;
+    color: var(--text-light);
+    opacity: 0.9;
+    transition: var(--transition-normal);
 }
 
 .slick-prev:hover:before,
 .slick-next:hover:before {
-    color: rgb(38, 40, 40); 
-    transition: color 0.3s ease;
+    color: var(--soft-pink);
+    opacity: 1;
 }
-
-
-
-/* .......... */
-
 
 /* =========================
    PRICING CURVE SECTION
@@ -156,60 +191,43 @@
 
 .pricing-section {
     position: relative;
-    padding: 80px 0 200px;
+    background-color: var(--section-background);
+    padding: 72px 0 135px;
     overflow: hidden;
-    /* border: 1px solid red; */
 }
 
-/* CURVED BACKGROUND */
 .curve-bg {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 100%;
-    height: 40%;
-    background-color: #14c6dc;
+    width: 108%;
+    height: 44%;
+    background: var(--blue-accent-gradient);
     border-bottom-left-radius: 100% 100%;
     border-bottom-right-radius: 100% 100%;
     z-index: 1;
 }
 
-/* SLIDER ABOVE CURVE */
 .slider-wrapper {
     position: relative;
     z-index: 2;
+    max-width: 1380px;
+    margin: 0 auto;
 }
 
-.slick-slide {
-    display: flex !important;
-    justify-content: center;
-}
-
-
-/* responsive */
-
-@media (min-width:900px) and (max-width:992px)
-{
-    .pricing-section{
-        margin: 0 !important;
-    }
-}
+/* ================= RESPONSIVE ================= */
 
 @media (max-width: 992px) {
     .curve-bg {
-        width: 150%;
-        height: 55%;
+        width: 118%;
+        height: 50%;
     }
 
-    .pricing-section{
-        /* Removed 800px top margin hack now that preceding sections do not overflow: */
-        /* margin-top: 800px; */
-        margin-top: 0;
-        padding: 60px 0 160px;
+    .pricing-section {
+        padding: 56px 0 120px;
     }
 }
-
 
 @media (max-width: 900px) {
     #medial_box img {
@@ -217,36 +235,24 @@
     }
 
     #medial_box {
-        height: auto;
-        padding-bottom: 12px;
+        min-height: 500px;
+        padding-bottom: 24px;
         max-width: 340px;
     }
-
-    .pricing-section{
-        margin-top: 0 !important;       
-        /* border: 1px solid red !important; */
-    }
-
-    
 }
 
 @media (max-width: 576px) {
     #medial_box {
         width: min(92vw, 340px);
-        height: auto;
-        padding-bottom: 12px;
+        min-height: 460px;
+        padding-bottom: 24px;
     }
 
     #medial_box img {
         height: 200px;
     }
 
-    /* Original typo selector #medical_box preserved with comment: */
-    #medical_box{
-        height: 500px !important;
-    }
-
-    #h1, #h2, #h3, #h4 {
+    #h2, #h3, #h4 {
         font-size: 16px;
     }
 
@@ -256,15 +262,15 @@
     }
 
     .curve-bg {
-        width: 180%;
-        height: 50%;
+        width: 124%;
+        height: 48%;
     }
 
-     .slick-prev,
+    .slick-prev,
     .slick-next {
-        bottom: -55px;
-        width: 34px;
-        height: 34px;
+        bottom: -50px;
+        width: 36px;
+        height: 36px;
     }
 
     .slick-prev:before,
@@ -273,17 +279,14 @@
     }
 
     .slick-prev {
-        transform: translateX(-55px);
+        transform: translateX(-52px);
     }
 
     .slick-next {
-        transform: translateX(10px);
+        transform: translateX(14px);
     }
 
-      .pricing-section{
-        margin-top: 10px;
-        padding: 40px 0 130px;
+    .pricing-section {
+        padding: 44px 0 108px;
     }
-
-    
 }

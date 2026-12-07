@@ -47,7 +47,7 @@ function SimpleSlider() {
   const [wrapRef, nearViewport] = useNearViewport();
 
   return (
-    <div ref={wrapRef}>
+    <div ref={wrapRef} className="testimonial-section">
       <div className="card">
         <h2 className="service">TESTIMONIAL</h2>
         <h1 className="excellent">

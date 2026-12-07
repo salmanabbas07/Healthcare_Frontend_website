@@ -13,7 +13,7 @@ function Doctors({image, description, patient, profession, eager = false}) {
           alt={patient || ""}
           height={200}
           width={200}
-          loading={eager ? "eager" : "lazy"}
+          loading={eager ? "eager" : "eager"}
           decoding="async"
         />
       </picture>

@@ -1,0 +1,93 @@
+/* Centralized Theme Management - Edit values here to update the entire site */
+:root {
+    /* Primary Colors */
+    --primary-pink: #C92A7F;
+    --primary-blue: #1664A6;
+
+    /* Dark Colors */
+    --dark-navy: #142B45;
+    --dark-background: #101D2C;
+
+    /* Light Colors */
+    --soft-pink: #FCEAF3;
+    --soft-blue: #EAF3FA;
+
+    /* Background Colors */
+    --main-background: #F7F8FC;
+    --section-background: #F0F4F9;
+    --card-background: #FFFFFF;
+
+    /* Text Colors */
+    --text-primary: #263445;
+    --text-secondary: #64748B;
+    --text-muted: #8A98A8;
+    --text-light: #FFFFFF;
+    --text-on-dark: #CBD5E1;
+
+    /* Gradients */
+    --primary-gradient: linear-gradient(
+        135deg,
+        var(--primary-pink),
+        var(--primary-blue)
+    );
+
+    --pink-gradient: linear-gradient(
+        135deg,
+        #FFF3F8,
+        var(--soft-pink)
+    );
+
+    --blue-gradient: linear-gradient(
+        135deg,
+        #EDF5FC,
+        var(--soft-blue)
+    );
+
+    --dark-gradient: linear-gradient(
+        135deg,
+        var(--dark-navy),
+        #203F60
+    );
+
+    --blue-accent-gradient: linear-gradient(
+        135deg,
+        var(--primary-blue),
+        var(--dark-navy)
+    );
+
+    --footer-gradient: linear-gradient(
+        180deg,
+        var(--dark-navy),
+        var(--dark-background)
+    );
+
+    --hero-overlay: linear-gradient(
+        135deg,
+        rgba(16, 29, 44, 0.72) 0%,
+        rgba(20, 43, 69, 0.58) 55%,
+        rgba(22, 100, 166, 0.32) 100%
+    );
+
+    /* Shadows */
+    --card-shadow: 0 4px 20px rgba(22, 100, 166, 0.06);
+    --hover-shadow: 0 10px 30px rgba(22, 100, 166, 0.12);
+    --button-shadow: 0 8px 22px rgba(201, 42, 127, 0.25);
+    --button-hover-shadow: 0 12px 28px rgba(201, 42, 127, 0.35);
+    --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-blue) 18%, transparent);
+
+    /* Borders */
+    --border-color: #E2E8F0;
+    --input-border: #DCE6F2;
+    --card-border: 1px solid color-mix(in srgb, var(--primary-blue) 10%, transparent);
+    --card-hover-border: color-mix(in srgb, var(--primary-pink) 26%, transparent);
+
+    /* Border Radius */
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 16px;
+    --radius-pill: 50px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}

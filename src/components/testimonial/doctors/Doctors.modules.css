@@ -1,34 +1,45 @@
-.testimonial{
+.testimonial {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     width: 100%;
-    margin-top: 50px;
-    padding: 0 20px;
+    margin-top: 32px;
+    padding: 0 20px 16px;
 }
 
-/* Scoped global img rule to .testimonial img so it does not unexpectedly round images across unrelated components (Doctorcard preserves its curved corners explicitly): */
-/* img{ border-radius: 100%; } */
-.testimonial img{
-    border-radius: 100%;
+.testimonial br {
+    display: none;
+}
+
+.testimonial img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
     object-fit: cover;
+    border: 4px solid var(--card-background);
+    box-shadow: var(--hover-shadow);
 }
 
-.description{
-    color: #848E9F;
-    font-size: clamp(18px, 3.2vw, 30px);
+.description {
+    color: var(--text-primary);
+    font-size: clamp(17px, 2.2vw, 24px);
+    line-height: 1.6;
     text-align: center;
-    margin-top: 40px;
-    max-width: 960px;
+    margin: 28px 0 0;
+    max-width: 860px;
 }
 
-.patient{
-    color: black;
-    font-size: clamp(22px, 4vw, 30px);
+.patient {
+    color: var(--dark-navy);
+    font-weight: 700;
+    font-size: clamp(20px, 2.8vw, 26px);
+    margin: 20px 0 4px;
 }
 
-.profession{
-    color: #13C5DD;
-    font-size: clamp(16px, 2.5vw, 20px);
+.profession {
+    color: var(--primary-pink);
+    font-weight: 600;
+    font-size: clamp(15px, 2vw, 18px);
+    margin: 0;
 }

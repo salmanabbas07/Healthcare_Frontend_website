@@ -1,12 +1,21 @@
-import React, { memo, useCallback, useState } from 'react'
-import "./navbar.modules.css";
-import { IoCallOutline } from "react-icons/io5";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { FaRegEnvelope, FaFacebookF, FaTwitter, FaLinkedinIn, FaSquareInstagram, FaYoutube } from "react-icons/fa6";
-import { Link } from 'react-router-dom';
+import React, { memo, useCallback, useState } from 'react';
+import './navbar.modules.css';
+import { IoCallOutline } from 'react-icons/io5';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import {
+  FaRegEnvelope,
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaSquareInstagram,
+  FaYoutube,
+} from 'react-icons/fa6';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHomeActive = pathname === '/' || pathname === '/home';
 
   const toggleMenu = useCallback(() => {
     setOpen((prev) => !prev);
@@ -19,7 +28,7 @@ function Navbar() {
   return (
     <nav className="navbarBox">
       <div className="mainNav">
-        <div className="logoBox">
+        <Link to="/" className="logoBox" onClick={closeMenu}>
           <picture>
             <source
               type="image/webp"
@@ -35,43 +44,82 @@ function Navbar() {
             />
           </picture>
           <h1 className="logoText">MEDIX</h1>
-        </div>
+        </Link>
 
         {/* Menu */}
-        <div className={`navItem ${open ? "navActive" : ""}`}>
-          <Link to="/" className="navLink" aria-hidden="true" tabIndex={-1} onClick={closeMenu}></Link>
-          <Link to="/home" className="navLink" onClick={closeMenu}><h4>HOME</h4></Link>
-          <Link to="/about" className="navLink" onClick={closeMenu}><h4>ABOUT</h4></Link>
-          <Link to="/facilities" className="navLink" onClick={closeMenu}><h4>FACILITIES</h4></Link>
-          <Link to="/contacts" className="navLink" onClick={closeMenu}><h4>CONTACTS</h4></Link>
+        <div className={`navItem ${open ? 'navActive' : ''}`}>
+          <Link
+            to="/home"
+            className={`navLink ${isHomeActive ? 'activeLink' : ''}`}
+            onClick={closeMenu}
+          >
+            <h4>HOME</h4>
+          </Link>
+          <NavLink
+            to="/about"
+            className={({ isActive }) => `navLink ${isActive ? 'activeLink' : ''}`}
+            onClick={closeMenu}
+          >
+            <h4>ABOUT</h4>
+          </NavLink>
+          <NavLink
+            to="/facilities"
+            className={({ isActive }) => `navLink ${isActive ? 'activeLink' : ''}`}
+            onClick={closeMenu}
+          >
+            <h4>FACILITIES</h4>
+          </NavLink>
+          <NavLink
+            to="/contacts"
+            className={({ isActive }) => `navLink ${isActive ? 'activeLink' : ''}`}
+            onClick={closeMenu}
+          >
+            <h4>CONTACTS</h4>
+          </NavLink>
         </div>
 
         {/* Toggle Button */}
-        <div className="menuIcon" onClick={toggleMenu} role="button" aria-label="Toggle navigation menu" aria-expanded={open}>
+        <button
+          type="button"
+          className="menuIcon"
+          onClick={toggleMenu}
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
+        >
           {open ? <FaTimes /> : <FaBars />}
-        </div>
+        </button>
       </div>
 
       <div className="contactBar">
         <div className="contactInfo">
-          <IoCallOutline className="callIcon" />
-          <p className="callNum">+91 97345 67890</p>
-          <i className="fa-regular fa-envelope mailIcon" aria-hidden="true">
+          <IoCallOutline className="callIcon" aria-hidden="true" />
+          <a href="tel:+919734567890" className="callNum">+91 97345 67890</a>
+          <span className="mailIcon" aria-hidden="true">
             <FaRegEnvelope />
-          </i>
-          <p className="emailText">medixhospital@gmail.com</p>
+          </span>
+          <a href="mailto:medixhospital@gmail.com" className="emailText">medixhospital@gmail.com</a>
         </div>
 
         <div className="socialIcons">
-          <i className="fa-brands fa-facebook-f" aria-hidden="true"><FaFacebookF /></i>
-          <i className="fa-brands fa-twitter" aria-hidden="true"><FaTwitter /></i>
-          <i className="fa-brands fa-linkedin-in" aria-hidden="true"><FaLinkedinIn /></i>
-          <i className="fab fa-instagram-square" aria-hidden="true"><FaSquareInstagram /></i>
-          <i className="fa-brands fa-youtube" aria-hidden="true"><FaYoutube /></i>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Medix Hospital Facebook">
+            <FaFacebookF />
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Medix Hospital Twitter">
+            <FaTwitter />
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Medix Hospital LinkedIn">
+            <FaLinkedinIn />
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Medix Hospital Instagram">
+            <FaSquareInstagram />
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Medix Hospital YouTube">
+            <FaYoutube />
+          </a>
         </div>
       </div>
     </nav>
-  )
+  );
 }
 
 export default memo(Navbar);

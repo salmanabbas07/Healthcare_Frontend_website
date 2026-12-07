@@ -1,29 +1,32 @@
-
 /* ================= BASE ================= */
 
 .facility {
-  margin-bottom: 200px;
-  padding: 0 20px;
+  background-color: var(--section-background);
+  padding: 72px 24px 80px;
+  margin: 0;
 }
 
 .head-container {
   text-align: center;
-  padding-top: 50px;
-  margin-bottom: 50px;
+  padding-top: 0;
+  margin-bottom: 48px;
 }
 
 .head {
-  color: #13c5dd;
+  color: var(--primary-pink);
   display: inline-block;
-  border-bottom: 3px solid #dee2e6;
-  padding-bottom: 3px;
+  border-bottom: 3px solid var(--primary-blue);
+  padding-bottom: 4px;
   font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
 }
 
 .paragraph {
-  color: #1d2a4d;
-  font-size: 60px;
-  padding-top: 25px;
+  color: var(--dark-navy);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 700;
+  padding-top: 18px;
   line-height: 1.2;
 }
 
@@ -31,231 +34,96 @@
 
 .cards-card {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 60px;
-  padding: 90px;
-  max-width: 1500px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 0;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
-/* ================= CARD - CLASSIC HOVER EFFECTS ================= */
+/* ================= CARD - SUBTLE HOVER EFFECTS ================= */
 
 .facilities-card {
-  background: #eff5f9;
-  padding: 50px;
-  border-radius: 8px;
+  background: var(--card-background);
+  padding: 42px 32px;
+  border-radius: var(--radius-large);
+  border: var(--card-border);
   text-align: center;
-  cursor: pointer;
   position: relative;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-}
-
-.facilities-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transition: left 0.6s;
+  transition: var(--transition-normal);
+  box-shadow: var(--card-shadow);
 }
 
 .facilities-card:hover {
-  transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(19, 197, 221, 0.3);
-  background: linear-gradient(145deg, #f0f8ff, #e8f4f8);
-}
-
-.facilities-card:hover::before {
-  left: 100%;
+  transform: translateY(-4px);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--card-hover-border);
 }
 
 .symbol {
-  width: 140px;
-  height: 70px;
-  font-size: 36px;
-  background-color: #13c5dd;
-  color: #ffffff;
+  width: 124px;
+  height: 64px;
+  font-size: 32px;
+  background: var(--blue-accent-gradient);
+  color: var(--text-light);
   border-radius: 150%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 15px;
+  margin: 0 auto 22px;
   transform: skewX(-20deg);
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 6px 20px rgba(19, 197, 221, 0.4);
+  transition: var(--transition-normal);
+  box-shadow: var(--card-shadow);
+  flex-shrink: 0;
 }
 
 .symbol svg {
-  transform: skewX(15deg);
+  transform: skewX(20deg);
 }
 
 .facilities-card:hover .symbol {
-  transform: skewX(-20deg) scale(1.1) rotate(5deg);
-  box-shadow: 0 12px 30px rgba(19, 197, 221, 0.6);
-  background: linear-gradient(145deg, #13c5dd, #0bb5cc);
+  background: var(--primary-gradient);
+  box-shadow: var(--button-shadow);
 }
 
 .facilities-card h3 {
-  font-size: 29px;
-  margin-bottom: 8px;
-  color: #333;
-  transition: all 0.3s ease;
-  position: relative;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--dark-navy);
+  transition: var(--transition-normal);
 }
 
 .facilities-card:hover h3 {
-  color: #13c5dd;
-  text-shadow: 0 2px 10px rgba(19, 197, 221, 0.3);
+  color: var(--primary-pink);
 }
 
 .facilities-card p {
-  color: #848e97;
-  font-size: 25px;
-  line-height: 1.6;
-  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+  transition: var(--transition-normal);
 }
 
 .facilities-card:hover p {
-  color: #555;
+  color: var(--text-primary);
 }
 
-/* ================= LARGE TABLET ================= */
+/* ================= LAPTOP / TABLET LANDSCAPE ================= */
 
-@media (min-width:1200px) and (max-width:2000px) {
-  .facility {
-    margin-top: 100px !important;
-  }
-}
-
-@media (max-width: 1199px) {
-  .facility {
-    margin-bottom: 60px;
-  }
-}
-
-@media (max-width: 1200px) {
+@media (max-width: 1120px) {
   .cards-card {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 70px;
-    gap: 50px;
-  }
-
-  .paragraph {
-    font-size: 52px;
-  }
-
-  .facilities-card h3 {
-    font-size: 30px;
-  }
-
-  .facilities-card p {
-    font-size: 22px;
-  }
-
-  .symbol {
-    width: 125px;
-    height: 65px;
-    font-size: 32px;
-  }
-}
-
-/* ================= TABLET ================= */
-
-@media (max-width: 992px) {
-  .cards-card {
-    padding: 60px;
-    gap: 45px;
-  }
-
-  .paragraph {
-    font-size: 46px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 
   .facilities-card {
-    padding: 45px;
-  }
-
-  .facilities-card h3 {
-    font-size: 28px;
-  }
-
-  .facilities-card p {
-    font-size: 20px;
-  }
-}
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 900px) {
-  .cards-card {
-    grid-template-columns: 1fr;
-    padding: 40px;
-    gap: 35px;
-  }
-
-  .facility {
-    /* Removed 900px top margin hack now that #about expands naturally (eliminates giant white void on /facilities): */
-    /* margin-top: 900px; */
-    margin-top: 30px;
-    margin-bottom: 50px;
-  }
-
-  .paragraph {
-    font-size: 40px;
-  }
-
-  .facilities-card {
-    padding: 40px;
-  }
-
-  .symbol {
-    width: 110px;
-    height: 60px;
-    font-size: 30px;
-  }
-
-  .facilities-card h3 {
-    font-size: 26px;
-  }
-
-  .facilities-card p {
-    font-size: 18px;
-  }
-}
-
-/* ================= SMALL MOBILE ================= */
-
-@media (max-width: 570px) {
-  .facility {
-    margin-top: 0px !important;
-    padding: 0 12px;
-  }
-
-  .head {
-    font-size: 18px;
-  }
-
-  .paragraph {
-    font-size: 32px;
-  }
-
-  .cards-card {
-    padding: 15px;
-    gap: 25px;
-  }
-
-  .facilities-card {
-    padding: 28px 20px;
-  }
-
-  .symbol {
-    width: 95px;
-    height: 55px;
-    font-size: 26px;
+    padding: 36px 28px;
   }
 
   .facilities-card h3 {
@@ -264,5 +132,62 @@
 
   .facilities-card p {
     font-size: 16px;
+  }
+}
+
+/* ================= TABLET & MOBILE ================= */
+
+@media (max-width: 767px) {
+  .facility {
+    padding: 52px 18px 60px;
+  }
+
+  .head-container {
+    margin-bottom: 36px;
+  }
+
+  .cards-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .facilities-card {
+    padding: 32px 24px;
+  }
+
+  .symbol {
+    width: 110px;
+    height: 58px;
+    font-size: 28px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+  .facility {
+    padding: 44px 14px 52px;
+  }
+
+  .head {
+    font-size: 18px;
+  }
+
+  .facilities-card {
+    padding: 28px 18px;
+  }
+
+  .symbol {
+    width: 98px;
+    height: 52px;
+    font-size: 25px;
+  }
+
+  .facilities-card h3 {
+    font-size: 21px;
+  }
+
+  .facilities-card p {
+    font-size: 15px;
   }
 }

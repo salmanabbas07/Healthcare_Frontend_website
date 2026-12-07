@@ -1,0 +1,15 @@
+<!-- Medix Hospital brand favicon: website ke logo (pink #D02080 aur blue #1070B0 M mark) aur theme colors (#13c5dd cyan, #FAF8F2 cream) se match karta hua -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Light cream rounded badge taaki light aur dark dono browser tabs par icon saaf dikhe -->
+  <rect x="2" y="2" width="60" height="60" rx="14" ry="14" fill="#FAF8F2" stroke="#13c5dd" stroke-width="2.5" />
+  <!-- Medix logo ka left magenta/pink M wing -->
+  <path
+    d="M11 47 C11 33 14 23 19 16 C25 27 36 39 53 46 L53 49 C37 47 26 39 20 31 L18 46 Z"
+    fill="#D02080"
+  />
+  <!-- Medix logo ka right royal-blue M wing -->
+  <path
+    d="M53 47 C53 33 50 23 45 16 C39 27 28 39 11 46 L11 49 C27 47 38 39 44 31 L46 46 Z"
+    fill="#1070B0"
+  />
+</svg>

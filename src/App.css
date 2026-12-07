@@ -1,18 +1,6 @@
-*{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-}
-
-/* Prevent horizontal overflow globally across all routes without breaking sticky positioning */
-html, body {
-    overflow-x: clip;
-    max-width: 100%;
-}
-
-.boss{
+.boss {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    /* gap: 50px; */
+    background-color: var(--main-background);
 }

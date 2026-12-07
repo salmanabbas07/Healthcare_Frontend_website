@@ -1,18 +1,10 @@
-
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 /* =======================
    MAIN WRAPPER
    ======================= */
 .contact {
-  /* Replaced 600px bottom margin hack (created a giant blank gap above footer) now that .contact-form sits in natural flow: */
-  /* margin-bottom: 600px; */
-  margin-bottom: 60px;
+  background-color: var(--main-background);
+  padding: 56px 24px 80px;
+  margin-bottom: 0;
   width: 100%;
 }
 
@@ -21,21 +13,25 @@
    ======================= */
 .heading-container {
   text-align: center;
-  padding-top: 50px;
+  padding-top: 0;
 }
 
 .heading {
-  color: #13C5DD;
+  color: var(--primary-pink);
   display: inline-block;
-  border-bottom: 7px solid #DEE2E6;
-  padding-bottom: 3px;
+  border-bottom: 3px solid var(--primary-blue);
+  padding-bottom: 4px;
   font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
 }
 
 .para {
-  color: #1D2A4D;
-  font-size: 60px;
-  padding-top: 25px;
+  color: var(--dark-navy);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 700;
+  padding-top: 18px;
+  line-height: 1.2;
 }
 
 /* =======================
@@ -43,134 +39,150 @@
    ======================= */
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 55px;
-
-  max-width: 1500px;       /* keeps desktop look */
-  margin: -110px auto 0;  /* center on 4K */
-  padding: 120px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1280px;
+  margin: 48px auto 0;
+  padding: 0;
 }
 
 .contact-card {
-  background: #EFF5F9;
-  padding: 30px 10px;
-  border-radius: 12px;
+  background: var(--card-background);
+  border: var(--card-border);
+  padding: 36px 22px;
+  border-radius: var(--radius-large);
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-normal);
+  text-decoration: none;
+  color: inherit;
 }
 
-/* .icon {
-  width: 140px;
-  height: 70px;
-  font-size: 36px;
-  background-color: #13C5DD;
-  color: #FFFFFF;
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--card-hover-border);
+}
+
+.laptop-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 120px;
+  height: 62px;
+  font-size: 28px;
+  background: var(--blue-accent-gradient);
+  color: var(--text-light);
   border-radius: 150%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 15px;
+  margin: 0 auto 18px;
+  transform: skewX(-20deg);
+  transition: var(--transition-normal);
+  box-shadow: var(--card-shadow);
+  flex-shrink: 0;
 }
 
 .contact-card:hover .icon {
-  transform: skewX(-15deg) scale(1.05);
-  transition: 0.3s ease;
-} */
-
-.icon {
-  width: 140px;
-  height: 70px;
-  font-size: 36px;
-  background-color: #13C5DD;
-  color: #FFFFFF;
-  border-radius: 150%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 0 auto 15px;
-
-  /* 🔹 Skew the icon box */
-  transform: skewX(-20deg);
+  background: var(--primary-gradient);
+  box-shadow: var(--button-shadow);
 }
 
-/* 🔹 Counter-skew the actual icon */
 .icon svg {
-  transform: skewX(15deg);
+  transform: skewX(20deg);
 }
-
-
 
 .contact-card h3 {
-  font-size: 20px;
-  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
   text-align: center;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* =======================
    MAP SECTION
    ======================= */
 .map-section {
-  display: flex;
-  justify-content: center;
-  margin: 80px 0;
+  display: block;
+  max-width: 1280px;
+  width: 100%;
+  margin: 52px auto 0;
 }
 
 .map-wrapper {
-  width: 82%;
-  max-width: 1500px; /* prevents stretching on 4K */
-  height: 460px;
-  margin-top: -120px;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
   position: relative;
-  z-index: 1;
-  isolation: isolate;
 }
 
 .map-wrapper iframe {
   width: 100%;
-  height: 70%;
+  height: 420px;
   border: none;
+  border-radius: var(--radius-large);
+  display: block;
+  box-shadow: var(--card-shadow);
 }
 
 /* =======================
    CONTACT FORM
    ======================= */
 .contact-form {
-  background: #ffffff;
+  background: var(--card-background);
+  border: var(--card-border);
   padding: 40px;
-  border-radius: 12px;
-
-  width: 70%;
-  max-width: 900px;
-
-  margin: 0 auto; /* center on 4K */
-  margin-top: -160px;
-
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large);
+  width: 100%;
+  max-width: 820px;
+  margin: 40px auto 0;
+  box-shadow: var(--hover-shadow);
 }
 
 .contact-form form {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
 }
 
 .form-row {
   display: flex;
-  gap: 20px;
+  gap: 18px;
 }
 
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 15px 18px;
-  border-radius: 8px;
-  border: none;
-  background: #f1f6f9;
-  font-size: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-medium);
+  border: 1.5px solid var(--input-border);
+  background: var(--section-background);
+  color: var(--text-primary);
+  font-size: 15px;
   outline: none;
+  transition: var(--transition-normal);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary-blue);
+  background: var(--card-background);
+  box-shadow: var(--focus-shadow);
 }
 
 .contact-form textarea {
@@ -179,35 +191,22 @@
 }
 
 .contact-form button {
-  background: #13c5dd;
-  color: #fff;
+  background: var(--primary-gradient);
+  color: var(--text-light);
   border: none;
-  padding: 16px;
-  font-size: 18px;
+  padding: 15px 24px;
+  font-size: 17px;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: var(--radius-medium);
   cursor: pointer;
+  transition: var(--transition-normal);
+  box-shadow: var(--button-shadow);
 }
 
 .contact-form button:hover {
-  background: #078d9e;
-}
-
-/* =======================
-   4K & ULTRA-WIDE SCREENS
-   ======================= */
-@media (min-width: 1920px) {
-  .para {
-    font-size: 64px; /* proportional, not redesign */
-  }
-
-  .cards-container {
-    max-width: 1700px;
-  }
-
-  .map-wrapper {
-    max-width: 1700px;
-  }
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: var(--button-hover-shadow);
 }
 
 /* =======================
@@ -215,40 +214,19 @@
    ======================= */
 @media (max-width: 1023px) {
   .cards-container {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 40px 30px;
-    margin-top: 0;
-    gap: 25px;
+    gap: 16px;
   }
 
-  .form-row {
-    flex-direction: column;
+  .contact-card {
+    padding: 28px 12px;
   }
 
-  .map-section {
-    margin: 30px 0;
-  }
-
-  .map-wrapper {
-    width: 90%;
-    height: auto;
-    margin-top: 0;
+  .contact-card h3 {
+    font-size: clamp(12.5px, 1.8vw, 15.5px);
   }
 
   .map-wrapper iframe {
-    height: 350px;
-    display: block;
-  }
-
-  .contact-form {
-    width: 90%;
-    margin-top: 30px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .para {
-    font-size: 44px;
+    height: 340px;
   }
 }
 
@@ -256,45 +234,40 @@
    MOBILE
    ======================= */
 @media (max-width: 767px) {
-  .cards-container {
-    grid-template-columns: 1fr;
-    padding: 30px 15px;
-    gap: 20px;
+  .contact {
+    padding: 40px 16px 56px;
   }
 
-  .map-wrapper {
-    width: 94%;
-    height: auto;
-    margin-top: 0;
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 36px;
+  }
+
+  .contact-card {
+    padding: 28px 20px;
+  }
+
+  .contact-card h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .map-section {
+    margin-top: 36px;
   }
 
   .map-wrapper iframe {
-    height: 280px;
+    height: 260px;
   }
 
   .contact-form {
-    width: 100%;
-    margin-top: 24px;
-    padding: 25px 18px;
-  }
-
-  .para {
-    font-size: 32px;
-  }
-}
-
-
-/* ================================
-   FIX FORM OVERLAPPING MAP
-   ================================ */
-@media (min-width: 1024px) {
-  .contact-form {
-    margin-top: 40px;   /* push form BELOW map */
-    position: relative;
-    z-index: 1;
-  }
-
-  .map-wrapper {
-    height: auto;       /* allow natural height */
+    margin-top: 28px;
+    padding: 26px 18px;
   }
 }

@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-// import { Outlet } from "react-router";
 import { FaUserDoctor, FaBedPulse } from "react-icons/fa6";
 import { FaStethoscope, FaAmbulance } from "react-icons/fa";
 import { GiMedicines } from "react-icons/gi";
@@ -47,7 +46,7 @@ const FACILITIES_LIST = [
 
 function Facilities() {
   return (
-    <div className="facility">
+    <div id="facilities-section" className="facility">
       <div className="head-container">
         <h2 className="head">SERVICES</h2>
         <h1 className="paragraph">

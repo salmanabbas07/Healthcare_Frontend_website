@@ -1,0 +1,6 @@
+# Search engines (Google/Bing) ko saare public pages crawl karne ki permission dene ke liye
+User-agent: *
+Allow: /
+
+# Sitemap ka path taaki search engines sabhi routes easily discover kar sakein (Vercel domain ke hisaab se URL update kar sakte hain)
+Sitemap: https://medixhospital.vercel.app/sitemap.xml

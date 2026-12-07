@@ -1,16 +1,19 @@
-// src/components/About.jsx
 import React, { memo } from "react";
-// import "./About.css";
-import "./About.modules.css";
+import { useNavigate } from "react-router-dom";
 import { FaUserDoctor, FaBedPulse, FaMicroscope, FaTruckMedical } from "react-icons/fa6";
-// Unused imports preserved per code-preservation guidelines (Healthcare and Ourdoctor are rendered by Home/Ab instead of About):
-import Healthcare from "../healthcare/Healthcare";
-import Ourdoctor from "../ourdoctor/Ourdoctor";
-
-void Healthcare;
-void Ourdoctor;
+import { navigateToSection } from "../../utils/navigationHelpers";
+import "./About.modules.css";
 
 function About({ eager = false }) {
+  const navigate = useNavigate();
+
+  const handleKeyActivate = (e, targetId, fallbackRoute) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      navigateToSection(navigate, targetId, fallbackRoute);
+    }
+  };
+
   return (
     <section id="about">
       <div id="about_flex">
@@ -23,7 +26,7 @@ function About({ eager = false }) {
             />
             <img
               src="/images/opt/scope-800.jpg"
-              alt="a"
+              alt="Doctor examining diagnostic samples under a microscope at Medix Hospital"
               width={1000}
               height={668}
               loading={eager ? "eager" : "lazy"}
@@ -31,10 +34,10 @@ function About({ eager = false }) {
             />
           </picture>
         </div>
-        <div id="about_us" className="p-3">
+        <div id="about_us" className="about-content">
           <h2>ABOUT US</h2>
-          
-          <h1 className="display-5 fw-bold">
+
+          <h1 className="section-heading-lg">
             Best Medical Care For Yourself <br /> and Your Family
           </h1>
           <p>
@@ -49,33 +52,55 @@ function About({ eager = false }) {
           </p>
 
           <div id="about_icon">
-            <i className="fas fa-user-md" id="about-icon">
+            <i
+              id="about-icon"
+              role="button"
+              tabIndex={0}
+              onClick={() => navigateToSection(navigate, "our_doctor", "/about")}
+              onKeyDown={(e) => handleKeyActivate(e, "our_doctor", "/about")}
+            >
               <FaUserDoctor aria-hidden="true" />
-              <h2 className="text-dark mt-3">Qualified</h2>
+              <h2 className="badge-title-top">Qualified</h2>
               <h2 id="icon_h2">Doctor</h2>
             </i>
-            <i className="fa-solid fa-bed-pulse" id="about-icon">
+            <i
+              id="about-icon"
+              role="button"
+              tabIndex={0}
+              onClick={() => navigateToSection(navigate, "facilities-section", "/facilities")}
+              onKeyDown={(e) => handleKeyActivate(e, "facilities-section", "/facilities")}
+            >
               <FaBedPulse aria-hidden="true" />
-              <h2 className="text-dark mt-3">Emergency</h2>
+              <h2 className="badge-title-top">Emergency</h2>
               <h2 id="icon_h2">Services</h2>
             </i>
-            <i className="fa-solid fa-microscope" id="about-icon">
+            <i
+              id="about-icon"
+              role="button"
+              tabIndex={0}
+              onClick={() => navigateToSection(navigate, "facilities-section", "/facilities")}
+              onKeyDown={(e) => handleKeyActivate(e, "facilities-section", "/facilities")}
+            >
               <FaMicroscope aria-hidden="true" />
-              <h2 className="text-dark mt-3">Accurate</h2>
+              <h2 className="badge-title-top">Accurate</h2>
               <h2 id="icon_h2">Testing</h2>
             </i>
-            <i className="fa-solid fa-truck-medical" id="about-icon">
+            <i
+              id="about-icon"
+              role="button"
+              tabIndex={0}
+              onClick={() => navigateToSection(navigate, "facilities-section", "/facilities")}
+              onKeyDown={(e) => handleKeyActivate(e, "facilities-section", "/facilities")}
+            >
               <FaTruckMedical aria-hidden="true" />
-              <h2 className="text-dark mt-3">Free</h2>
+              <h2 className="badge-title-top">Free</h2>
               <h2 id="icon_h2">Ambulance</h2>
             </i>
           </div>
         </div>
-        
       </div>
-    
     </section>
-  )
+  );
 }
 
 export default memo(About);

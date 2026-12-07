@@ -13,13 +13,9 @@ const BASE_SLIDER_SETTINGS = {
   infinite: true,
   speed: 900,
   slidesToScroll: 1,
-  autoplay: true,          // 🔥 autoplay ON
+  autoplay: true,
   autoplaySpeed: 2000,
-  // Unused duplicate key removed to fix ESLint no-dupe-keys / Vite build warning (original line preserved):
-  // speed: 900,           // slide move speed (smooth)
-  cssEase: "ease-in-out", // 🔥 smooth animation
-  // pauseOnHover: true,      // hover pe ruk jaaye
-  // pauseOnFocus: false,
+  cssEase: "ease-in-out",
 };
 
 const MEDICAL_PACKAGES = [
@@ -101,12 +97,12 @@ function SimpleSlider() {
   );
 
   return (
-    <section className="pricing-section" ref={sectionRef}>
+    <section id="medical-packages" className="pricing-section" ref={sectionRef}>
       <div id="medical_packages_heading">
         <h1>MEDICAL PACKAGES</h1>
-        <h2 className="display-3 fw-bold mt-4">Awesome Medical <br/>Programs</h2>
+        <h2 className="display-heading-bold packages-subtitle">Awesome Medical <br />Programs</h2>
       </div>
-      
+
       <div className="curve-bg"></div>
 
       <div className="slider-wrapper">

@@ -1,23 +1,15 @@
-*{
-    text-decoration: none !important;
-}
-
-
-
 .navbarBox {
-  /* Replaced 100vw with 100% to prevent scrollbar-width horizontal overflow on Windows/mobile: */
-  /* width: 100vw; */
   width: 100%;
   position: relative;
 }
 
-.heroBtn{
-  border: none;
+.navbarBox a {
+  text-decoration: none;
 }
 
 .mainNav {
   height: 90px;
-  background: linear-gradient(145deg, #ffffff, #f8fcff);
+  background: color-mix(in srgb, var(--card-background) 96%, transparent);
   display: flex;
   align-items: center;
   position: fixed;
@@ -25,36 +17,12 @@
   left: 0;
   right: 0;
   width: 100%;
-  border-bottom: 1px solid rgba(6, 202, 228, 0.2);
-  box-shadow: 0 8px 32px rgba(6, 202, 228, 0.1);
-  /* Raised z-index so sticky navbar always stays above embedded maps and sections */
-  /* z-index: 99; */
+  border-bottom: var(--card-border);
+  box-shadow: var(--card-shadow);
   z-index: 1000;
-  backdrop-filter: blur(20px);
-  padding: 0 20px;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-  box-sizing: border-box;
-  /* border: 1px solid red; */
-}
-
-.mainNav::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(6, 202, 228, 0.1), transparent);
-  transition: left 0.8s;
-}
-
-.mainNav:hover::before {
-  left: 100%;
-}
-
-.mainNav:hover {
-  box-shadow: 0 20px 60px rgba(6, 202, 228, 0.3);
-  transform: translateY(-1px);
+  backdrop-filter: blur(16px);
+  padding: 0 28px;
+  transition: var(--transition-normal);
 }
 
 .logoBox {
@@ -62,7 +30,7 @@
   align-items: center;
   flex-shrink: 0;
   height: 100%;
-  /* border: 1px solid red; */
+  cursor: pointer;
 }
 
 .logoBox picture {
@@ -72,88 +40,94 @@
 }
 
 .mainNav img {
-  width: 150px;
+  width: 142px;
   height: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   position: relative;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-  overflow: hidden;
+  transition: var(--transition-normal);
   object-fit: contain;
 }
 
-/* .mainNav img:hover {
-  transform: scale(1.08) rotate(2deg);
-  box-shadow: 0 15px 40px rgba(6, 202, 228, 0.4);
-} */
-
 .logoText {
   color: transparent;
-  font-size: 40px;
+  font-size: 38px;
   font-family: sans-serif;
-  font-weight: bold;
+  font-weight: 800;
   text-align: center;
-  padding: 10px 20px;
-  margin: 0 20px;
+  padding: 6px 12px;
+  margin: 0 12px;
   position: relative;
-  background: linear-gradient(145deg, #06cae4, #13c5dd);
+  background: var(--primary-gradient);
   -webkit-background-clip: text;
   background-clip: text;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-}
-
-.logoText:hover {
-  transform: scale(1.05) skewX(-2deg);
-  filter: drop-shadow(0 8px 25px rgba(6, 202, 228, 0.5));
+  transition: var(--transition-normal);
 }
 
 .navItem {
   display: flex;
   align-items: center;
   margin-left: auto;
-  gap: 10px;
+  gap: 8px;
   height: 100%;
-  /* border: 1px solid red; */
+}
 
+.navLink {
+  display: flex;
+  align-items: center;
 }
 
 .navLink h4 {
-  /* existing styles + ye add karo */
-  position: relative; /* already hai */
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 14px 22px;
+  margin: 0;
+  position: relative;
+  transition: var(--transition-normal);
+  color: var(--text-primary);
 }
 
 .navLink h4::after {
   content: '';
   position: absolute;
-  bottom: 8px;
+  bottom: 6px;
   left: 50%;
   width: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #06cae4, #13c5dd);
+  height: 2.5px;
+  background: var(--primary-gradient);
   border-radius: 2px;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  transition: var(--transition-normal);
   transform: translateX(-50%);
-  box-shadow: 0 2px 10px rgba(6, 202, 228, 0.5);
 }
 
-.navLink:hover h4::after {
-  width: 80%;
-  left: 50%;
+.navLink:hover h4,
+.navLink.activeLink h4 {
+  color: var(--primary-pink);
 }
+
+.navLink:hover h4::after,
+.navLink.activeLink h4::after {
+  width: 72%;
+}
+
 .menuIcon {
   display: none;
-  font-size: 28px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
   cursor: pointer;
-  padding: 10px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-  margin-left: 20px;
+  color: var(--dark-navy);
+  transition: var(--transition-normal);
+  margin-left: 16px;
 }
 
 .menuIcon:hover {
-  transform: scale(1.2) rotate(180deg);
-  color: #06cae4;
-  background: rgba(6, 202, 228, 0.2);
-  box-shadow: 0 10px 30px rgba(6, 202, 228, 0.4);
+  color: var(--primary-pink);
+  background: var(--soft-pink);
 }
 
 .contactBar {
@@ -162,126 +136,101 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
+  padding: 0 28px;
   margin-top: 90px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(6, 202, 228, 0.1);
-  box-shadow: 0 -5px 20px rgba(6, 202, 228, 0.05);
-  /* border: 1px solid red !important; */
-
+  background: var(--section-background);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .contactInfo {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 }
 
 .callIcon {
-  font-size: 24px;
-  cursor: pointer;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-  /* border: 1px solid red; */
-  color:rgb(109, 109, 109) ;
-
+  font-size: 20px;
+  transition: var(--transition-normal);
+  color: var(--primary-blue);
+  flex-shrink: 0;
 }
 
-.callIcon:hover {
-  transform: scale(1.3) rotate(15deg);
-  filter: drop-shadow(0 8px 25px rgba(6, 202, 228, 0.6));
-  color: #06cae4;
-}
-
-.callNum, .emailText {
+.callNum,
+.emailText {
   margin: 0;
   font-size: 14px;
-  color: #333;
-  transition: all 0.3s ease;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
 }
 
-.callNum:hover, .emailText:hover {
-  color: #06cae4;
-  transform: translateY(-2px);
+.callNum:hover,
+.emailText:hover {
+  color: var(--primary-blue);
 }
 
 .mailIcon {
-  margin-left: 20px;
-  border-left: 1px solid rgba(6, 202, 228, 0.3);
-  width: 40px;
-  height: 40px;
-  display: flex;
+  margin-left: 12px;
+  padding-left: 18px;
+  border-left: 1px solid var(--border-color);
+  height: 24px;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  font-size: 18px;
-  cursor: pointer;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-  color: rgb(109, 109, 109);
-}
-
-.mailIcon:hover {
-  transform: scale(1.2) translateY(-5px);
-  color: #06cae4;
-  filter: drop-shadow(0 8px 25px rgba(6, 202, 228, 0.5));
+  font-size: 17px;
+  transition: var(--transition-normal);
+  color: var(--primary-blue);
+  flex-shrink: 0;
 }
 
 .socialIcons {
   display: flex;
   align-items: center;
-  gap: 15px;
-  /* border: 1px solid red; */
-  /* Changed vertical padding from 50px to 0 so socialIcons stays inside 50px contactBar while keeping 50px horizontal padding: */
-  /* padding: 50px; */
-  padding: 0 50px;
+  gap: 8px;
+  padding: 0;
 }
 
-.socialIcons i {
-  color: rgb(109, 109, 109);
+.socialIcons a {
+  color: var(--text-secondary);
   cursor: pointer;
-  font-size: 18px;
-  padding: 8px;
+  font-size: 16px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+  transition: var(--transition-normal);
 }
 
-.socialIcons i:hover {
-  color: #06cae4;
-  transform: translateY(-8px) scale(1.3) rotate(360deg);
-  /* background: rgba(6, 202, 228, 0.2); */
-  /* box-shadow: 0 10px 30px rgba(6, 202, 228, 0.4); */
+.socialIcons a:hover {
+  color: var(--primary-pink);
+  background: var(--soft-pink);
+  transform: translateY(-2px);
 }
 
-/* SMALL LAPTOP / TABLET LANDSCAPE (900px - 1040px): prevent nav link crowding */
+/* SMALL LAPTOP / TABLET LANDSCAPE (900px - 1040px) */
 @media (min-width: 900px) and (max-width: 1040px) {
   .logoText {
-    font-size: 32px;
-    padding: 8px 12px;
-    margin: 0 10px;
+    font-size: 30px;
+    padding: 6px 10px;
+    margin: 0 8px;
   }
 
   .mainNav img {
-    width: 125px;
+    width: 122px;
   }
 
   .navLink h4 {
-    padding: 16px 18px !important;
-    font-size: 18px !important;
+    padding: 12px 14px;
+    font-size: 16px;
   }
 }
 
-/* MOBILE */
+/* TABLET & MOBILE DRAWER (<= 899px) */
 @media (max-width: 899px) {
-  /* Reserve 90px flow height for fixed .mainNav when .contactBar is hidden so page tops and sub-routes are never covered */
   .navbarBox {
     height: 90px;
-  }
-
-  /* Avoid transform on fixed parent navbar so fixed drawer isn't clipped to 90px height on hover */
-  .mainNav:hover {
-    transform: none;
   }
 
   .menuIcon {
@@ -290,168 +239,89 @@
     justify-content: center;
     margin-left: auto;
     position: relative;
-    /* Replaced fixed left: 760px sticky hack that pushed mobile viewport horizontally: */
-    /* position: sticky; */
-    /* left: 760px !important; */
   }
-
-  
 
   .navItem {
     position: fixed;
     top: 90px;
     right: 0;
-    /* Replaced right: -100% with GPU transform + visibility so closed drawer never causes horizontal overflow or off-screen positioning: */
-    /* right: -100%; */
     width: min(280px, 80vw);
     height: calc(100vh - 90px);
-    background: #f8fcff;
+    height: calc(100dvh - 90px);
+    background: var(--card-background);
+    border-left: 1px solid var(--border-color);
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 60px;
+    padding: 36px 20px;
+    gap: 8px;
     transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.320, 1), visibility 0s linear 0.35s;
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+    transition: transform var(--transition-normal), visibility 0s linear 0.3s;
+    box-shadow: var(--hover-shadow);
     z-index: 999;
-    backdrop-filter: blur(20px);
   }
 
   .navItem.navActive {
     transform: translateX(0);
     visibility: visible;
     pointer-events: auto;
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.320, 1), visibility 0s;
+    transition: transform var(--transition-normal), visibility 0s;
+  }
+
+  .navLink {
+    width: 100%;
+    justify-content: center;
   }
 
   .navLink h4 {
-    margin: 20px 0;
-    opacity: 0;
-    transform: translateX(50px) scale(0.8);
-    transition: all 0.35s cubic-bezier(0.23, 1, 0.320, 1);
+    margin: 6px 0;
+    padding: 12px 24px;
+    color: var(--text-primary);
   }
 
-  .navItem.navActive .navLink:nth-child(1) h4 { transition-delay: 0.05s; }
-  .navItem.navActive .navLink:nth-child(2) h4 { transition-delay: 0.1s; }
-  .navItem.navActive .navLink:nth-child(3) h4 { transition-delay: 0.15s; }
-  .navItem.navActive .navLink:nth-child(4) h4 { transition-delay: 0.2s; }
-  .navItem.navActive .navLink:nth-child(5) h4 { transition-delay: 0.25s; }
+  .navLink h4::after {
+    bottom: 6px;
+  }
 
-  .navItem.navActive .navLink h4 {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+  .navLink:hover h4::after,
+  .navLink.activeLink h4::after {
+    width: 80%;
   }
 
   .contactBar {
-    display: none !important;
+    display: none;
   }
 
   .logoText {
     font-size: 28px;
-    margin-left: 10px;
+    margin: 0 10px;
   }
 
   .mainNav img {
-    width: 120px;
+    width: 118px;
   }
 }
 
-
-@media (max-width: 420px)
-{
-  .logoText{
-    /* border: 1px solid red; */
-    font-size: 24px;
-    padding: 6px 10px;
-    margin: 0 6px;
-    /* Replaced negative margin-left hack: */
-    /* margin-left: -15px !important; */
-  }
-
-  .menuIcon{
-    font-size: 24px;
-    padding: 8px;
-    margin-left: auto;
-    /* Replaced absolute left: 210px hack that sat next to logo instead of right edge: */
-    /* position: absolute; */
-    /* top: 20px; */
-    /* left: 210px !important; */
-  }
-
- 
-
-  /* .navbarBox{
-    border: 1px solid red !important;
-  } */
-
-  .mainNav{
-    /* border: 1px solid red !important; */
+@media (max-width: 420px) {
+  .mainNav {
     padding: 0 14px;
-    margin: 0 !important;
   }
 
   .mainNav img {
     width: 96px;
   }
-}
 
-
-@media (max-width: 899px) {
-  .navLink h4::after {
-    bottom: 12px; /* thoda neeche shift */
+  .logoText {
+    font-size: 24px;
+    padding: 4px 8px;
+    margin: 0 6px;
   }
-  
-  .navLink:hover h4::after {
-    width: 90%;
+
+  .menuIcon {
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
   }
-}
-
-
-.navLink h4 {
-  cursor: pointer;
-  font-size: 20px;
-  padding: 20px 30px;
-  margin: 0;
-  position: relative;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
-  border-radius: 50px;
-  /* background: rgba(255, 255, 255, 0.7); */
-  /* Optimization note: Removed redundant nested backdrop-filter on transparent nav links (.mainNav already applies backdrop-filter): */
-  /* backdrop-filter: blur(10px); */
-  overflow: hidden;
-  color: #333;
-}
-
-
-
-.navLink h4::after {
-  /* NEW UNDERLINE EFFECT */
-  content: '';
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #06cae4, #13c5dd);
-  border-radius: 2px;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-  transform: translateX(-50%);
-  /* box-shadow: 0 2px 10px rgba(6, 202, 228, 0.5); */
-}
-
-.navLink:hover h4 {
-  color: #06cae4 !important;
-  transform: translateY(-9px) scale(1.05);
-  /* background: linear-gradient(145deg, rgba(6, 202, 228, 0.2), rgba(19, 197, 221, 0.2)); */
-}
-
-.navLink:hover h4::after {
-  width: 80%;
-  left: 50%;
-}
-
-.navLink:hover h4::before {
-  left: 100%; /* shimmer continue */
 }

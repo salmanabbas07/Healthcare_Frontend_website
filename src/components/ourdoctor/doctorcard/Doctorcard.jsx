@@ -1,10 +1,15 @@
-import React, { memo } from 'react'
-import "./Doctorcard.modules.css";
-import { FaTwitter, FaFacebookF, FaLinkedin } from "react-icons/fa6";
-import { getOptimizedImageSources } from "../../../utils/mediaHelpers";
+import React, { memo } from 'react';
+import './Doctorcard.modules.css';
+import { FaTwitter, FaFacebookF, FaLinkedin } from 'react-icons/fa6';
+import { getOptimizedImageSources } from '../../../utils/mediaHelpers';
 
-function Doctorcard({ images , name , about , sec }) {
-  const { webpSrcSet, fallback } = getOptimizedImageSources(images, { smallW: 420, largeW: 760, fallbackW: 500 });
+function Doctorcard({ images, name, about, sec }) {
+  const { webpSrcSet, fallback } = getOptimizedImageSources(images, {
+    smallW: 420,
+    largeW: 760,
+    fallbackW: 500,
+  });
+
   return (
     <div id="d-card">
       <picture className="d-card-pic">
@@ -17,7 +22,7 @@ function Doctorcard({ images , name , about , sec }) {
         )}
         <img
           src={fallback}
-          alt={name || ""}
+          alt={name || ''}
           width={420}
           height={630}
           loading="lazy"
@@ -27,23 +32,25 @@ function Doctorcard({ images , name , about , sec }) {
 
       <div id="d-heading">
         <h1>{name}</h1>
-        <br />
         <h3>{sec}</h3>
-        <br />
-        <p> {about}</p>
-
-
+        <p>{about}</p>
 
         <hr />
 
         <div id="d-icon">
-          <i className="fa-brands fa-twitter" aria-hidden="true"><FaTwitter /></i>
-          <i className="fa-brands fa-facebook-f" aria-hidden="true"><FaFacebookF /></i>
-          <i className="fa-brands fa-linkedin" aria-hidden="true"><FaLinkedin /></i>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label={`${name} Twitter`}>
+            <FaTwitter />
+          </a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label={`${name} Facebook`}>
+            <FaFacebookF />
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label={`${name} LinkedIn`}>
+            <FaLinkedin />
+          </a>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default memo(Doctorcard);

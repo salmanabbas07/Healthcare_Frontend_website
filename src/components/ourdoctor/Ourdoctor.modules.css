@@ -1,67 +1,64 @@
-#our_doctor{
+#our_doctor {
     width: 100%;
-    height: 800px;
-    /* border: 1px solid red; */
-    margin-top: 90px;
+    height: auto;
+    background-color: var(--main-background);
+    padding: 76px 24px;
+    margin-top: 0;
     display: flex;
     align-items: center;
     flex-direction: column;
 }
 
-
-
-#our_doctor h1{
+#our_doctor h1 {
     text-align: center;
-    font-weight: bold;
-    margin-top: 20px;
-    font-size: 50px;
-    /* border: 1px solid red; */
-    color: #1d2a4d;
-
+    font-weight: 700;
+    margin-top: 16px;
+    font-size: clamp(30px, 4.2vw, 52px);
+    color: var(--dark-navy);
 }
 
-#our_doctor h2{
+#our_doctor h2 {
     text-align: center;
-    color: #13c5dd;
-    font-weight: bold;
-    border-bottom: 4px solid #bebebe;
-    width: 190px;
-    font-size: 25px;
+    color: var(--primary-pink);
+    font-weight: 700;
+    border-bottom: 3px solid var(--primary-blue);
+    padding-bottom: 4px;
+    width: fit-content;
+    font-size: 20px;
+    letter-spacing: 0.8px;
 }
 
-/* card */
-
-#doctor_card{
+#doctor_card {
     width: 100%;
+    max-width: 1360px;
     height: auto;
-    /* border: 1px solid red; */
-    margin-top: 50px;
+    margin-top: 44px;
     display: flex;
-    justify-content: space-evenly;
-    /* flex-direction: column; */
+    justify-content: center;
+    align-items: stretch;
+    gap: 36px;
 }
 
-
-
-@media (min-width:200px) and (max-width:1000px)
-{
-    /* Allow #our_doctor to grow naturally when cards stack vertically so it never overlaps #find-doctor */
-    #our_doctor{
+@media (max-width: 1000px) {
+    #our_doctor {
         height: auto;
-        margin-top: 60px;
-        padding: 0 15px;
+        padding: 56px 20px;
     }
 
-    #our_doctor h1{
-        font-size: clamp(28px, 6vw, 46px);
+    #our_doctor h1 {
+        font-size: clamp(28px, 6vw, 44px);
     }
 
-    #doctor_card{
+    #doctor_card {
         flex-direction: column;
         align-items: center;
-        gap: 30px;
-        /* border: 1px solid red; */
-        height: auto;
-        padding: 5px;
+        gap: 28px;
+        margin-top: 36px;
+    }
+}
+
+@media (max-width: 576px) {
+    #our_doctor {
+        padding: 44px 16px;
     }
 }
