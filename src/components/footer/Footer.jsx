@@ -157,7 +157,7 @@ function Footer() {
         </div>
         <div className="last-msg-holder-right">
           <span className="last-msg">Designed by</span>
-          <span className="mid-msg">Medix Developer</span>
+          <span className="mid-msg">Salman Abbas</span>
         </div>
       </div>
     </div>
